@@ -1,0 +1,11 @@
+{
+  "source_sha256": "1d414b9c65caf3a836abdb4efded621968502ad3338e1a9d885ae131c86083f0",
+  "raw": 7766,
+  "unique_unambiguous": 7765,
+  "conflicting_groups": 0,
+  "train": 5435,
+  "valid": 1165,
+  "test": 1165,
+  "seed": 42,
+  "status": "public rehearsal"
+}

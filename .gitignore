@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+vendor/
+*.part
+*.tmp
+*.joblib
+*.safetensors
+!results/full/head.safetensors
+results/gpu*/
+results/*smoke*/
+.env
+.env.*

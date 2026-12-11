@@ -1,0 +1,12 @@
+{
+  "correct_pairs": 2,
+  "pairs": 6,
+  "both_correct": {
+    "a": false,
+    "b": false,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": false
+  }
+}
