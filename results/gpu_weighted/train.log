@@ -1,0 +1,49 @@
+Epoch 1 step 500/2718 loss 0.1363
+Epoch 1 step 1000/2718 loss 0.1945
+Epoch 1 step 1500/2718 loss 0.2143
+Epoch 1 step 2000/2718 loss 0.1802
+Epoch 1 step 2500/2718 loss 0.1290
+{"epoch": 1, "loss": 0.22631359872263612, "valid_macro_f1": 0.8777632909737656, "valid_nll": 0.2787199624361114}
+Epoch 2 step 500/2718 loss 0.1296
+Epoch 2 step 1000/2718 loss 0.0835
+Epoch 2 step 1500/2718 loss 0.0820
+Epoch 2 step 2000/2718 loss 0.1136
+Epoch 2 step 2500/2718 loss 0.1026
+{"epoch": 2, "loss": 0.22304161582649237, "valid_macro_f1": 0.8829938990344677, "valid_nll": 0.28838401799546975}
+Epoch 3 step 500/2718 loss 0.1964
+Epoch 3 step 1000/2718 loss 0.6857
+Epoch 3 step 1500/2718 loss 0.1533
+Epoch 3 step 2000/2718 loss 0.1007
+Epoch 3 step 2500/2718 loss 0.1486
+{"epoch": 3, "loss": 0.21835160974722911, "valid_macro_f1": 0.8752280167830634, "valid_nll": 0.2833165825654995}
+Epoch 4 step 500/2718 loss 0.1447
+Epoch 4 step 1000/2718 loss 0.1272
+Epoch 4 step 1500/2718 loss 0.1471
+Epoch 4 step 2000/2718 loss 0.0706
+Epoch 4 step 2500/2718 loss 0.1273
+{"epoch": 4, "loss": 0.21494102899075607, "valid_macro_f1": 0.8752280167830634, "valid_nll": 0.2846902030159403}
+Epoch 5 step 500/2718 loss 0.1041
+Epoch 5 step 1000/2718 loss 0.1350
+Epoch 5 step 1500/2718 loss 0.1613
+Epoch 5 step 2000/2718 loss 0.1231
+Epoch 5 step 2500/2718 loss 0.0988
+{"epoch": 5, "loss": 0.2129874099607938, "valid_macro_f1": 0.874277934471717, "valid_nll": 0.28510843699125016}
+Epoch 6 step 500/2718 loss 0.0690
+Epoch 6 step 1000/2718 loss 0.1204
+Epoch 6 step 1500/2718 loss 0.0742
+Epoch 6 step 2000/2718 loss 0.8987
+Epoch 6 step 2500/2718 loss 0.3580
+{"epoch": 6, "loss": 0.20178215919477788, "valid_macro_f1": 0.8761335418638789, "valid_nll": 0.2834854192740246}
+Epoch 7 step 500/2718 loss 0.1298
+Epoch 7 step 1000/2718 loss 0.1586
+Epoch 7 step 1500/2718 loss 0.1185
+Epoch 7 step 2000/2718 loss 0.0997
+Epoch 7 step 2500/2718 loss 0.1219
+{"epoch": 7, "loss": 0.20763140658055096, "valid_macro_f1": 0.8751874866080995, "valid_nll": 0.28302618706697646}
+Epoch 8 step 500/2718 loss 1.1967
+Epoch 8 step 1000/2718 loss 0.1655
+Epoch 8 step 1500/2718 loss 0.1096
+Epoch 8 step 2000/2718 loss 0.3477
+Epoch 8 step 2500/2718 loss 0.0925
+{"epoch": 8, "loss": 0.2017162511066271, "valid_macro_f1": 0.8757594104979256, "valid_nll": 0.2855076099111529}
+Reloaded validation macro F1 0.8829938990344677

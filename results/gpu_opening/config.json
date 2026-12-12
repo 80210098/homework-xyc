@@ -1,0 +1,7 @@
+{
+  "source": "gpu_weighted",
+  "excerpt_kind": "opening",
+  "excerpt_weight": 0.4,
+  "valid_sha256": "71aaf0cce685c2eb026f4b1f4a41a81be0dddd358bc2884ca7ff133e2052dbd8",
+  "head_sha256": "02bbd4466e7ad5cf8616ae1b38e5107b83778806f2494d477ddfcdb7d85b0d13"
+}

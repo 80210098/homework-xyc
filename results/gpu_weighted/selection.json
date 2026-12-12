@@ -1,0 +1,57 @@
+[
+  {
+    "run": "gpu_guest_s42",
+    "validation_macro_f1": 0.8731743815533913,
+    "best_epoch": 8
+  },
+  {
+    "run": "gpu_shared_views",
+    "validation_macro_f1": 0.8647020689463905,
+    "best_epoch": 5
+  },
+  {
+    "run": "gpu_layer_mean",
+    "validation_macro_f1": 0.8678343328498127,
+    "best_epoch": 1
+  },
+  {
+    "run": "gpu_focus",
+    "validation_macro_f1": 0.8541572347752123,
+    "best_epoch": 4
+  },
+  {
+    "run": "gpu_order",
+    "validation_macro_f1": 0.8812170719774763,
+    "best_epoch": 3
+  },
+  {
+    "run": "gpu_pool",
+    "validation_macro_f1": 0.8646352704841629,
+    "best_epoch": 7
+  },
+  {
+    "run": "gpu_weighted",
+    "validation_macro_f1": 0.8829938990344677,
+    "best_epoch": 2
+  },
+  {
+    "run": "gpu_order_s43",
+    "validation_macro_f1": 0.8815693818816146,
+    "best_epoch": 3
+  },
+  {
+    "run": "gpu_order_s44",
+    "validation_macro_f1": 0.881393894439839,
+    "best_epoch": 4
+  },
+  {
+    "run": "gpu_order_avg",
+    "validation_macro_f1": 0.8815693818816146,
+    "best_epoch": null
+  },
+  {
+    "run": "gpu_order_weighted_avg",
+    "validation_macro_f1": 0.8795789513250032,
+    "best_epoch": null
+  }
+]

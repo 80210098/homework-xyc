@@ -8,6 +8,12 @@ vendor/
 *.safetensors
 !results/full/head.safetensors
 results/gpu*/
+!results/gpu_weighted/
+!results/gpu_weighted/head.safetensors
+!results/gpu_verdict/
+!results/gpu_verdict/head.safetensors
+!results/gpu_opening/
+!results/gpu_opening/head.safetensors
 results/*smoke*/
 .env
 .env.*

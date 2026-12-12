@@ -1,0 +1,53 @@
+{
+  "encoder_sha256": "eb8d1ed738acc3b7104d0ac54db838e392395634a4afdfb1016d1c863f5d64ed",
+  "features": "last",
+  "pool_markers": false,
+  "prompts": [
+    "guest",
+    "guest_flip"
+  ],
+  "verdict_weight": 0.2,
+  "temperature": 1.2096061984400182,
+  "n_valid": 1165,
+  "excerpted_valid": 403,
+  "valid": {
+    "n": 1165,
+    "accuracy": 0.9012875536480687,
+    "macro_f1": 0.8857185507431813,
+    "recall_neg_pos": [
+      0.8469945355191257,
+      0.9261576971214017
+    ],
+    "ece15": 0.025478879899758573,
+    "confusion_neg_pos": [
+      [
+        310,
+        56
+      ],
+      [
+        59,
+        740
+      ]
+    ]
+  },
+  "uncalibrated": {
+    "n": 1165,
+    "accuracy": 0.9012875536480687,
+    "macro_f1": 0.8857185507431813,
+    "recall_neg_pos": [
+      0.8469945355191257,
+      0.9261576971214017
+    ],
+    "ece15": 0.04342411322383553,
+    "confusion_neg_pos": [
+      [
+        310,
+        56
+      ],
+      [
+        59,
+        740
+      ]
+    ]
+  }
+}

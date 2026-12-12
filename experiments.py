@@ -10,6 +10,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--device', default='cuda')
     parser.add_argument('--prefix', default='gpu')
+    parser.add_argument('--cached', action='store_true',
+                        help='Reuse frozen encoder outputs for the same three head-training runs')
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     if not args.prefix or Path(args.prefix).name != args.prefix:
@@ -25,8 +27,10 @@ def main():
             parser.error(f'incomplete run {directory}; choose a new --prefix or archive the directory')
         directory.mkdir(parents=True)
         print('Starting',directory.name,flush=True)
+        trainer = ([str(root/'cached_train.py'), '--train-metrics']
+                   if args.cached else [str(root/'decision.py'), 'train'])
         with (directory/'train.log').open('x') as stream:
-            subprocess.run([sys.executable,'-u',str(root/'decision.py'),'train','--run',directory.name,
+            subprocess.run([sys.executable,'-u',*trainer,'--run',directory.name,
                             '--device',args.device,'--epochs','2',*options],cwd=root,
                            stdout=stream,stderr=subprocess.STDOUT,check=True)
         print('Completed',directory.name,flush=True)

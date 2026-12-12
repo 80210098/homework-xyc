@@ -90,10 +90,31 @@ def predicted(rows, scores, temp):
             for index, (row, score) in enumerate(zip(rows, scores, strict=True))]
 
 
+def baseline_model():
+    return make_pipeline(TfidfVectorizer(analyzer='char', ngram_range=(1,3), min_df=2, sublinear_tf=True),
+                         LogisticRegression(C=4, max_iter=500, solver='liblinear', random_state=42))
+
+
+def training_agreement():
+    from sklearn.model_selection import StratifiedKFold
+
+    path = DATA/'train.csv'
+    rows = read(path)
+    texts = np.array([row['review'] for row in rows])
+    labels = np.array([int(row['label']) for row in rows])
+    confidence = np.empty(len(rows))
+    folds = StratifiedKFold(5, shuffle=True, random_state=42)
+    for fit, held in folds.split(texts, labels):
+        model = baseline_model().fit(texts[fit], labels[fit])
+        logits = model.decision_function(texts[held])
+        confidence[held] = expit((2*labels[held]-1)*logits)
+    report(ROOT/'vendor/train_agreement.json', dict(train_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+           confidence=confidence.tolist()))
+
+
 def baseline():
     train, valid, test = (read(DATA / f'{name}.csv') for name in ('train','valid','test'))
-    model = make_pipeline(TfidfVectorizer(analyzer='char', ngram_range=(1,3), min_df=2, sublinear_tf=True),
-                          LogisticRegression(C=4, max_iter=500, solver='liblinear', random_state=42))
+    model = baseline_model()
     model.fit([row['review'] for row in train], [int(row['label']) for row in train])
     scores = lambda rows: model.decision_function([row['review'] for row in rows])
     gold = lambda rows: np.array([int(row['label']) for row in rows])
@@ -114,5 +135,7 @@ if __name__ == '__main__':
         prepare()
     elif sys.argv[1:] == ['baseline']:
         baseline()
+    elif sys.argv[1:] == ['training-agreement']:
+        training_agreement()
     else:
-        sys.exit('usage: hotel.py {prepare|baseline}')
+        sys.exit('usage: hotel.py {prepare|baseline|training-agreement}')

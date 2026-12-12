@@ -1,0 +1,118 @@
+{
+  "previous": "gpu_weighted",
+  "candidate": "gpu_opening",
+  "public_test_previously_used": true,
+  "data_sha256": {
+    "train": "b235f5062ae08e1d82e90efe8eae6069e1bc336f901fad7aeab9c37096edca19",
+    "valid": "71aaf0cce685c2eb026f4b1f4a41a81be0dddd358bc2884ca7ff133e2052dbd8",
+    "test": "cd9cfdd368a1eab4bb6c2fbce11c751aa183a5d5b890dc2a236f550591990fb7"
+  },
+  "head_sha256": "02bbd4466e7ad5cf8616ae1b38e5107b83778806f2494d477ddfcdb7d85b0d13",
+  "bootstrap_samples": 10000,
+  "bootstrap_seed": 1701,
+  "valid": {
+    "n": 1165,
+    "previous": {
+      "n": 1165,
+      "accuracy": 0.8987124463519314,
+      "macro_f1": 0.8829938990344677,
+      "recall_neg_pos": [
+        0.8469945355191257,
+        0.9224030037546934
+      ],
+      "ece15": 0.026038317773385264,
+      "confusion_neg_pos": [
+        [
+          310,
+          56
+        ],
+        [
+          62,
+          737
+        ]
+      ]
+    },
+    "candidate": {
+      "n": 1165,
+      "accuracy": 0.9047210300429185,
+      "macro_f1": 0.8888688366097325,
+      "recall_neg_pos": [
+        0.8387978142076503,
+        0.934918648310388
+      ],
+      "ece15": 0.01791365109055461,
+      "confusion_neg_pos": [
+        [
+          307,
+          59
+        ],
+        [
+          52,
+          747
+        ]
+      ]
+    },
+    "delta_macro_f1": 0.005874937575264805,
+    "paired_stratified_ci95": [
+      -0.0029015310495647674,
+      0.014649298438337637
+    ],
+    "fixed": 14,
+    "regressions": 7
+  },
+  "test": {
+    "n": 1165,
+    "previous": {
+      "n": 1165,
+      "accuracy": 0.8987124463519314,
+      "macro_f1": 0.8847888032182367,
+      "recall_neg_pos": [
+        0.8746594005449592,
+        0.9097744360902256
+      ],
+      "ece15": 0.043814202196493096,
+      "confusion_neg_pos": [
+        [
+          321,
+          46
+        ],
+        [
+          72,
+          726
+        ]
+      ]
+    },
+    "candidate": {
+      "n": 1165,
+      "accuracy": 0.8995708154506438,
+      "macro_f1": 0.8850550964768107,
+      "recall_neg_pos": [
+        0.8637602179836512,
+        0.9160401002506265
+      ],
+      "ece15": 0.03726889488632348,
+      "confusion_neg_pos": [
+        [
+          317,
+          50
+        ],
+        [
+          67,
+          731
+        ]
+      ]
+    },
+    "delta_macro_f1": 0.00026629325857396857,
+    "paired_stratified_ci95": [
+      -0.008319305453794968,
+      0.00881416059582659
+    ],
+    "fixed": 11,
+    "regressions": 10
+  },
+  "unlabelled_validation_replay": {
+    "n": 1165,
+    "label_mismatches": 0,
+    "max_confidence_delta": 0.0
+  }
+}

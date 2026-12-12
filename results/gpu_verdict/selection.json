@@ -1,0 +1,62 @@
+[
+  {
+    "run": "gpu_weighted",
+    "valid_macro_f1": 0.8829938990344677
+  },
+  {
+    "run": "gpu_paired_soft",
+    "valid_macro_f1": 0.8746024360772767
+  },
+  {
+    "run": "gpu_early_soft",
+    "valid_macro_f1": 0.8712638857589344
+  },
+  {
+    "run": "gpu_char",
+    "valid_macro_f1": 0.8654423654423655
+  },
+  {
+    "run": "gpu_examples",
+    "valid_macro_f1": 0.8575177513138768
+  },
+  {
+    "run": "gpu_review_first",
+    "valid_macro_f1": 0.8751199387168714
+  },
+  {
+    "run": "gpu_verdict_train",
+    "valid_macro_f1": 0.8814095928226363
+  },
+  {
+    "run": "gpu_scorer_plain",
+    "valid_macro_f1": 0.8819163896320485
+  },
+  {
+    "run": "gpu_scorer_mixup",
+    "valid_macro_f1": 0.8810107447808146
+  },
+  {
+    "run": "gpu_merge_half",
+    "valid_macro_f1": 0.8795789513250032
+  },
+  {
+    "run": "gpu_merge_extend",
+    "valid_macro_f1": 0.8720143729253568
+  },
+  {
+    "run": "gpu_merge_bag",
+    "valid_macro_f1": 0.8795789513250032
+  },
+  {
+    "run": "gpu_merge_bag_anchor",
+    "valid_macro_f1": 0.8786731815915811
+  },
+  {
+    "run": "gpu_merge_bag_extend",
+    "valid_macro_f1": 0.8774071345890772
+  },
+  {
+    "run": "gpu_verdict",
+    "valid_macro_f1": 0.8857185507431813
+  }
+]
