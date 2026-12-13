@@ -1,0 +1,124 @@
+{
+  "model": "gpu_depth90",
+  "previous": "gpu_opening",
+  "changed_parameters": {
+    "scorer.1.bias": 10,
+    "scorer.1.weight": 7680,
+    "scorer.3.weight": 10
+  },
+  "changed_channel_count": 10,
+  "validation_selection": "validation macro F1, 0.025 threshold grid, multiple depth and scale trials",
+  "public_test_previously_used": true,
+  "split_sha256": {
+    "train": "b235f5062ae08e1d82e90efe8eae6069e1bc336f901fad7aeab9c37096edca19",
+    "valid": "71aaf0cce685c2eb026f4b1f4a41a81be0dddd358bc2884ca7ff133e2052dbd8",
+    "test": "cd9cfdd368a1eab4bb6c2fbce11c751aa183a5d5b890dc2a236f550591990fb7"
+  },
+  "valid": {
+    "previous": {
+      "n": 1165,
+      "accuracy": 0.9047210300429185,
+      "macro_f1": 0.8888688366097325,
+      "recall_neg_pos": [
+        0.8387978142076503,
+        0.934918648310388
+      ],
+      "ece15": 0.01791365109055461,
+      "confusion_neg_pos": [
+        [
+          307,
+          59
+        ],
+        [
+          52,
+          747
+        ]
+      ]
+    },
+    "candidate": {
+      "n": 1165,
+      "accuracy": 0.9133047210300429,
+      "macro_f1": 0.9018494003691961,
+      "recall_neg_pos": [
+        0.9098360655737705,
+        0.9148936170212766
+      ],
+      "ece15": 0.023560585172061634,
+      "confusion_neg_pos": [
+        [
+          333,
+          33
+        ],
+        [
+          68,
+          731
+        ]
+      ]
+    },
+    "delta_macro_f1": 0.01298056375946366,
+    "fixed": 30,
+    "regressions": 20,
+    "stratified_paired_bootstrap_95pct": [
+      -0.00013984838367197264,
+      0.02673089156244054
+    ]
+  },
+  "test": {
+    "previous": {
+      "n": 1165,
+      "accuracy": 0.8995708154506438,
+      "macro_f1": 0.8850550964768107,
+      "recall_neg_pos": [
+        0.8637602179836512,
+        0.9160401002506265
+      ],
+      "ece15": 0.03726889488632348,
+      "confusion_neg_pos": [
+        [
+          317,
+          50
+        ],
+        [
+          67,
+          731
+        ]
+      ]
+    },
+    "candidate": {
+      "n": 1165,
+      "accuracy": 0.8987124463519314,
+      "macro_f1": 0.8875534135600096,
+      "recall_neg_pos": [
+        0.9264305177111717,
+        0.8859649122807017
+      ],
+      "ece15": 0.01901198553404651,
+      "confusion_neg_pos": [
+        [
+          340,
+          27
+        ],
+        [
+          91,
+          707
+        ]
+      ]
+    },
+    "delta_macro_f1": 0.00249831708319892,
+    "fixed": 27,
+    "regressions": 28,
+    "stratified_paired_bootstrap_95pct": [
+      -0.011201730243926058,
+      0.016713380905611266
+    ]
+  },
+  "unlabelled_validation_replay": {
+    "n": 1165,
+    "label_mismatches": 0,
+    "max_confidence_delta": 0.0
+  },
+  "bootstrap": {
+    "seed": 1720,
+    "replicates": 10000
+  }
+}

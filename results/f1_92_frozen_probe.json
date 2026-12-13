@@ -1,0 +1,30 @@
+{
+  "role": "diagnostic readout only; not a native Laya head",
+  "train_tuning_seed": 196,
+  "choice": [
+    "all",
+    "rbf",
+    0.05
+  ],
+  "training_holdout_macro_f1": 0.8884939419314046,
+  "valid": {
+    "n": 1165,
+    "accuracy": 0.8969957081545065,
+    "macro_f1": 0.879399585921325,
+    "recall_neg_pos": [
+      0.819672131147541,
+      0.932415519399249
+    ],
+    "ece15": 0.01729278638958931,
+    "confusion_neg_pos": [
+      [
+        300,
+        66
+      ],
+      [
+        54,
+        745
+      ]
+    ]
+  }
+}

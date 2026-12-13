@@ -1,0 +1,100 @@
+{
+  "primary_metric": "validation macro F1",
+  "target": 0.92,
+  "runs": [
+    {
+      "run": "gpu_opening",
+      "valid_macro_f1": 0.8888688366097325,
+      "valid_accuracy": 0.9047210300429185,
+      "recall_neg_pos": [
+        0.8387978142076503,
+        0.934918648310388
+      ],
+      "valid_ece15": 0.01791365109055461
+    },
+    {
+      "run": "gpu_rank_random",
+      "valid_macro_f1": 0.8842370242787585,
+      "valid_accuracy": 0.8995708154506438,
+      "recall_neg_pos": [
+        0.8524590163934426,
+        0.9211514392991239
+      ],
+      "valid_ece15": 0.01007291189375592
+    },
+    {
+      "run": "gpu_rank_similar",
+      "valid_macro_f1": 0.8861227723587275,
+      "valid_accuracy": 0.9021459227467811,
+      "recall_neg_pos": [
+        0.8387978142076503,
+        0.9311639549436797
+      ],
+      "valid_ece15": 0.016587730320412112
+    },
+    {
+      "run": "gpu_binary_opening",
+      "valid_macro_f1": 0.8772005916628075,
+      "valid_accuracy": 0.8952789699570816,
+      "recall_neg_pos": [
+        0.8142076502732241,
+        0.932415519399249
+      ],
+      "valid_ece15": 0.012028369017798971
+    },
+    {
+      "run": "gpu_document_bank",
+      "valid_macro_f1": 0.8680242001769956,
+      "valid_accuracy": 0.8858369098712446,
+      "recall_neg_pos": [
+        0.825136612021858,
+        0.9136420525657072
+      ],
+      "valid_ece15": 0.01811319589614868
+    },
+    {
+      "run": "gpu_rank_evidence",
+      "valid_macro_f1": 0.8834195997239476,
+      "valid_accuracy": 0.9004291845493563,
+      "recall_neg_pos": [
+        0.825136612021858,
+        0.934918648310388
+      ],
+      "valid_ece15": 0.0205986916849964
+    },
+    {
+      "run": "gpu_rank_macro",
+      "valid_macro_f1": 0.8834984203175636,
+      "valid_accuracy": 0.8987124463519314,
+      "recall_neg_pos": [
+        0.855191256830601,
+        0.918648310387985
+      ],
+      "valid_ece15": 0.01214294852264274
+    },
+    {
+      "run": "gpu_opening_objective",
+      "valid_macro_f1": 0.88382843080917,
+      "valid_accuracy": 0.8987124463519314,
+      "recall_neg_pos": [
+        0.860655737704918,
+        0.9161451814768461
+      ],
+      "valid_ece15": 0.01149723967980078
+    },
+    {
+      "run": "gpu_mixed_opening",
+      "valid_macro_f1": 0.8586492089470813,
+      "valid_accuracy": 0.8806866952789699,
+      "recall_neg_pos": [
+        0.773224043715847,
+        0.9299123904881101
+      ],
+      "valid_ece15": 0.027401952619266496
+    }
+  ],
+  "selected": "gpu_opening",
+  "validation_sha256": "71aaf0cce685c2eb026f4b1f4a41a81be0dddd358bc2884ca7ff133e2052dbd8",
+  "latency_used_for_selection": false,
+  "additional_public_test_evaluations": []
+}

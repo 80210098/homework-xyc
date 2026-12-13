@@ -1,0 +1,182 @@
+{
+  "description": "Cached frozen FP32 layer means and pretrained preactivation replay, with separate per-seed head fitting. Validation-selected configuration.",
+  "results": [
+    {
+      "anchor_seed": 42,
+      "cached_valid": {
+        "n": 1165,
+        "accuracy": 0.9133047210300429,
+        "macro_f1": 0.9018494003691961,
+        "recall_neg_pos": [
+          0.9098360655737705,
+          0.9148936170212766
+        ],
+        "ece15": 0.023560408114188695,
+        "confusion_neg_pos": [
+          [
+            333,
+            33
+          ],
+          [
+            68,
+            731
+          ]
+        ]
+      },
+      "threshold": 0.275,
+      "crossfit_with_both_scales": [
+        {
+          "fold_seed": 17,
+          "macro_f1": 0.9018494003691961,
+          "thresholds": [
+            0.275,
+            0.25,
+            0.25,
+            0.275,
+            0.25
+          ]
+        },
+        {
+          "fold_seed": 42,
+          "macro_f1": 0.9008116698830742,
+          "thresholds": [
+            0.25,
+            0.275,
+            0.25,
+            0.225,
+            0.25
+          ]
+        },
+        {
+          "fold_seed": 101,
+          "macro_f1": 0.9017185574975464,
+          "thresholds": [
+            0.25,
+            0.225,
+            0.25,
+            0.25,
+            0.275
+          ]
+        }
+      ]
+    },
+    {
+      "anchor_seed": 43,
+      "cached_valid": {
+        "n": 1165,
+        "accuracy": 0.9133047210300429,
+        "macro_f1": 0.9018494003691961,
+        "recall_neg_pos": [
+          0.9098360655737705,
+          0.9148936170212766
+        ],
+        "ece15": 0.024991147427674307,
+        "confusion_neg_pos": [
+          [
+            333,
+            33
+          ],
+          [
+            68,
+            731
+          ]
+        ]
+      },
+      "threshold": 0.25,
+      "crossfit_with_both_scales": [
+        {
+          "fold_seed": 17,
+          "macro_f1": 0.9018494003691961,
+          "thresholds": [
+            0.275,
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        {
+          "fold_seed": 42,
+          "macro_f1": 0.9018494003691961,
+          "thresholds": [
+            0.25,
+            0.275,
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        {
+          "fold_seed": 101,
+          "macro_f1": 0.9018494003691961,
+          "thresholds": [
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.275
+          ]
+        }
+      ]
+    },
+    {
+      "anchor_seed": 44,
+      "cached_valid": {
+        "n": 1165,
+        "accuracy": 0.9055793991416309,
+        "macro_f1": 0.8923058564100496,
+        "recall_neg_pos": [
+          0.8825136612021858,
+          0.9161451814768461
+        ],
+        "ece15": 0.011912304844499825,
+        "confusion_neg_pos": [
+          [
+            323,
+            43
+          ],
+          [
+            67,
+            732
+          ]
+        ]
+      },
+      "threshold": 0.0,
+      "crossfit_with_both_scales": [
+        {
+          "fold_seed": 17,
+          "macro_f1": 0.8871975853572216,
+          "thresholds": [
+            0.0,
+            -0.025,
+            0.0,
+            0.0,
+            0.35
+          ]
+        },
+        {
+          "fold_seed": 42,
+          "macro_f1": 0.8886942675159235,
+          "thresholds": [
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.05
+          ]
+        },
+        {
+          "fold_seed": 101,
+          "macro_f1": 0.890646999664767,
+          "thresholds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2
+          ]
+        }
+      ]
+    }
+  ]
+}

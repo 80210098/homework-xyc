@@ -1,0 +1,27 @@
+{
+  "snapshot_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "device": "cuda",
+  "probe_count": 12,
+  "correct": 11,
+  "incorrect_ids": [
+    "1"
+  ],
+  "pair_results": {
+    "correct_pairs": 5,
+    "pairs": 6,
+    "both_correct": {
+      "a": false,
+      "b": true,
+      "c": true,
+      "d": true,
+      "e": true,
+      "f": true
+    }
+  },
+  "max_confidence_delta_vs_cli": {
+    "single": 3.4783587581355135e-06,
+    "shuffled": 0.0
+  },
+  "probe_single_ms_warm": 137.27201666673258,
+  "deployment_bytes": 797366981
+}

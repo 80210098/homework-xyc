@@ -34,7 +34,17 @@ QUESTIONS = {
 }
 QUESTIONS['rating'] = {'type': 'choice', 'instructions': '这位住客对酒店的整体评价更接近好评还是差评？请结合整段评论判断。',
                        'criteria': ['差评，整体体验不佳。', '好评，整体体验不错。']}
-for _prompt in ('guest', 'rating'):
+QUESTIONS['dissatisfied_flip'] = {
+    'type': 'noul', 'instructions': '以下陈述是否符合整条评论的意思？住客对本次入住总体不满意。',
+    'labels': {'false':'否','true':'是'},
+    'criteria': {'false':'总体评价偏正面，即使提到不足。', 'true':'总体评价偏负面，即使提到优点。'},
+}
+QUESTIONS['mixed'] = {
+    'type':'choice', 'instructions':'阅读完整的酒店点评，选择最接近住客总体态度的描述。',
+    'criteria':['差评：主要是投诉、失望，或明确表示不愿再住。', '差评：有值得肯定之处，但整体不满意。',
+                '好评：提到一些不足，但总体认可这次入住。', '好评：主要是赞扬、满意，或明确愿意再住。'],
+}
+for _prompt in ('guest', 'rating', 'mixed'):
     QUESTIONS[_prompt + '_flip'] = dict(QUESTIONS[_prompt], criteria=QUESTIONS[_prompt]['criteria'][::-1])
 LIMIT, PREFIX = 512, 256
 FEATURES = ('last', 'layer_mean')
@@ -112,7 +122,9 @@ def items(tokenizer, rows, labelled=True, prompt='original'):
         elif prompt == 'focus':
             review = focus_review(review)
         slot = 1-label if prompt.endswith('_flip') else label
-        item, reason = make_item(tokenizer, question, [1-slot,slot], encode_state(tokenizer,review,LIMIT), PREFIX, LIMIT)
+        per_class = len(QUESTIONS[prompt]['criteria'])//2
+        target = [(1-slot)/per_class]*per_class + [slot/per_class]*per_class
+        item, reason = make_item(tokenizer, question, target, encode_state(tokenizer,review,LIMIT), PREFIX, LIMIT)
         if reason:
             raise ValueError(reason)
         result.append(item)
@@ -121,7 +133,14 @@ def items(tokenizer, rows, labelled=True, prompt='original'):
 
 def score(model, tok, batch, device):
     records = calibration_records(model,tok,batch,device,LIMIT,PREFIX,batch_size=2)
-    return np.array([float(logits[1]-logits[0]) for _,logits,_,_ in records])
+    margins = []
+    for _,logits,_,_ in records:
+        if len(logits) == 2:
+            margins.append(float(logits[1]-logits[0]))
+        else:
+            first,second = np.split(logits,2)
+            margins.append(float(np.logaddexp.reduce(second)-np.logaddexp.reduce(first)))
+    return np.asarray(margins)
 
 
 def score_rows(model, tok, rows, device, prompts):
@@ -257,17 +276,27 @@ def main():
         prompts = run_metrics.get('prompts', [run_metrics.get('prompt', 'original')])
         excerpt_weight = run_metrics.get('excerpt_weight',run_metrics.get('verdict_weight',0.))
         excerpt_kind = run_metrics.get('excerpt_kind','verdict')
+        if 'reference_pool' in run_metrics:
+            from reference_pool import ReferenceScorer
+            predict = ReferenceScorer(model, tok, device, run_metrics, dest).predict
+        elif 'depths' in run_metrics:
+            from depth_head import DepthScorer
+            predict = DepthScorer(model, tok, device, run_metrics, dest).predict
+        else:
+            def predict(batch):
+                return score_reviews(model, tok, batch, device, prompts, excerpt_weight, excerpt_kind)
+
         rows = read(args.input)
         if args.mode == 'evaluate':
-            score_reviews(model,tok,rows[:1],device,prompts,excerpt_weight,excerpt_kind)
+            predict(rows[:1])
             start = time.perf_counter()
-            scores = np.array([score_reviews(model,tok,[row],device,prompts,excerpt_weight,excerpt_kind)[0] for row in rows])
+            scores = np.array([predict([row])[0] for row in rows])
             elapsed = (time.perf_counter()-start)*1000/len(rows)
             gold = np.array([int(row['label']) for row in rows])
             report(args.output.with_suffix('.metrics.json'), dict(calibrated=metrics(scores,gold,temp),
                    uncalibrated=metrics(scores,gold), single_ms_warm=elapsed))
         else:
-            scores = score_reviews(model,tok,rows,device,prompts,excerpt_weight,excerpt_kind)
+            scores = predict(rows)
         write(args.output,predicted(rows,scores,temp))
         return
     dest.mkdir(parents=True,exist_ok=True)

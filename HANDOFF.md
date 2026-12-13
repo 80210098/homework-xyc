@@ -1,5 +1,128 @@
 # 酒店评论情感分类 GPU 训练交接
 
+## 2026-12-13 全量模型公开测试复测
+
+固定模型和温度后，对 1,165 条测试评论逐条预测，并按 id 复算全部结果。相同训练量的基线沿用 `hotel.baseline_model()`，与全量模型一样，用种子 42 对 6,600 条开发评论做分层划分，5,280 条拟合、1,320 条校准，最后在 6,600 条上重训。测试集未参与本次训练或校准，此前版本已多次在这份公开数据上复测。
+
+| 模型 | 训练数 | 测试宏 F1 | 准确率 | 负类召回 | 正类召回 | ECE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [TF-IDF + LR 全量重训](results/gpu_cv_marker_refit/tfidf_refit_test.metrics.json) | 6,600 | 88.601% | 90.386% | 80.654% | 94.862% | 0.00720 |
+| [gpu_depth90](results/gpu_depth90/test.metrics.json) | 5,435 | 88.755% | 89.871% | 92.643% | 88.596% | 0.01901 |
+| [gpu_cv_marker_refit](results/gpu_cv_marker_refit/test.metrics.json) | 6,600 | **91.477%** | **92.532%** | 91.008% | 93.233% | 0.02162 |
+
+全量模型较等量训练的传统基线多判对 38 条负评、少判对 13 条正评，宏 F1 提高 2.875 个百分点。与上一版相比净多判对 31 条，但训练量也有增加。单条平均 119.59 ms，含分词与推理。[逐条预测](results/gpu_cv_marker_refit/test.csv) · [配对比较](results/gpu_cv_marker_refit/test_comparison.json)
+
+## 2026-12-13 五折评估、全量重训与离线复核
+
+固定分层五折的平均宏 F1 已达 **90.081%**，样本标准差 0.734 个百分点。相同折号的字符 TF-IDF 加逻辑回归为 87.684%，平均提升 2.397 个百分点。每条评论均有且仅有一次折外预测，已按 id、折号和类别逐条复核。相对基线改对 314 条、改错 206 条。合并折外预测的负类召回率由 77.746% 升至 87.717%，正类召回率由 95.248% 降至 93.059%，ECE 由 0.00978 降至 0.00888。
+
+| 宏 F1 | 第 1 折 | 第 2 折 | 第 3 折 | 第 4 折 | 第 5 折 | 均值 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TF-IDF + LR | 87.538% | 89.733% | 86.944% | 87.262% | 86.942% | 87.684% |
+| Laya marker 去掉字符特征 | 89.605% | 89.996% | 88.645% | 89.403% | 89.143% | 89.358% |
+| Laya marker | 90.022% | 91.084% | 89.107% | 90.409% | 89.781% | 90.081% |
+
+[协议](results/cv5/protocol.json) · [固定折号](results/cv5/folds.csv) · [基线](results/cv5/tfidf/summary.json) · [模型分折结果](results/cv5/marker/summary.json) · [逐条预测](results/cv5/marker/oof.csv) · [配对比较和否定转折关键词分组](results/cv5/marker/comparison.json)
+
+开发池为原训练集与验证集合计 6,600 条，分层随机种子 42。每折仅在 5,280 条训练数据内拆出 1,056 条校准温度，然后重置原始头、用该折全部训练数据重新拟合，重载头后评估留出的 1,320 条。公开测试集未参与五折选型。开发五折用于比较多个配置，成绩可能偏乐观，不能推断正式 PK 已过 90%。原 `gpu_depth90` 的固定验证分数与本次五折口径不同。
+
+配置见 [cv_marker.json](cv_marker.json)。冻结指定 Laya 编码器，使用两种选项顺序的正文均值、纯正文均值和选项位置差向量。相似度表示中语义部分占 65%，折内拟合的字符 TF-IDF 相似度占 35%。仅用训练样本建立参考库，Cholesky 分解后分块送入共享原生决策头，拟合评分层及截距。没有叠加独立分类器的预测。正式提交前仍需核对教师是否接受字符特征与训练参考库。各折损失、校准和摘要在 `results/cv5/marker/fold*/metrics.json`，头权重在同目录本地保存，参考库需从该折训练样本重建。
+
+### 字符特征带来的变化
+
+[去掉字符特征的对照](results/cv5/marker_no_lex/summary.json)保留相同的 Laya 视角、层集合、初始权重、训练参考库构建方法、折号和校准流程。加入字符特征后，五折平均宏 F1 增加 0.722 个百分点，五折均提升。6,600 条中改对 91 条、改错 50 条。合并折外预测的 ECE 从 0.00526 升至 0.00888。按本次优先考虑宏 F1 的目标，保留字符特征。
+
+在每折的正负类内对同一批评论做 10,000 次配对自助重采样，完整方案相对传统基线和去掉字符特征的方案，宏 F1 增量的 95% 区间分别为 +1.612 至 +3.211 和 +0.320 至 +1.132 个百分点。完整方案自身的均值区间为 89.301% 至 90.836%，包含 90%。这些区间固定已有预测，只反映样本波动，未计入重新训练、配置筛选和正式数据变化的影响。
+
+### 本机离线预测与迁移
+
+全量模型在 [results/gpu_cv_marker_refit/](results/gpu_cv_marker_refit/) 下。先用 5,280 条拟合、1,320 条校准，得到温度 1.16946，再从原始快照重置决策头，用全部 6,600 条开发评论重新拟合。加权交叉熵含正则项的训练目标从 0.21772 降到 0.12178，编码器摘要保持一致。重载后抽查 8 条训练评论，缓存与实时编码的最大分数差为 0.0000153。[训练记录](results/gpu_cv_marker_refit/metrics.json) 中的校准集指标来自重训前的内部划分，不能作为全量模型的独立评测。
+
+另起进程，仅输入 id、review，12 条诊断句判对 11 条，6 组中 5 组两句都对。“下次来这里出差我会再住这家酒店。”仍被判为负评，置信度 66.30%。去掉 id 后逐条预测和打乱顺序批量预测，类别均与命令行一致，置信度最大差分别约为 0.00000348 和 0。[逐句预测](results/gpu_cv_marker_refit/probes.csv) · [离线复核](results/gpu_cv_marker_refit/replay.json)
+
+部署需指定基础快照 `vendor/laya/`，以及同一运行目录的 `head.safetensors`、`references.safetensors`、`vocab.json`、`metrics.json` 四个文件（合计约 760 MiB）。保留项目的 Python 源码和依赖。安装 Git LFS 后，在仓库内执行 `git lfs pull` 获取参考库，完整文件大小为 735,538,504 字节。预测无需训练数据或 `vendor/cv5/` 缓存。复核脚本还读取 `config.json` 和诊断句的输入输出。
+
+在项目根目录执行以下命令可复核现有模型。对其他评论使用 `predict` 并更换输入和输出路径，输入 CSV 必须有 `review` 列，可选 `id`。诊断句的真实标签只用于预测后的检查。
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:PYTHONUTF8='1'
+Import-Csv -Encoding utf8 data/probes.csv | Select-Object id,review | Export-Csv -Encoding utf8 -NoTypeInformation vendor/probes_unlabelled.csv
+.venv/Scripts/python decision.py predict --run gpu_cv_marker_refit --device cuda --input vendor/probes_unlabelled.csv --output results/gpu_cv_marker_refit/probes.csv
+.venv/Scripts/python diagnose.py gpu_cv_marker_refit
+.venv/Scripts/python verify_reference.py --run gpu_cv_marker_refit --device cuda
+```
+
+### 从头复现
+
+如需在新机器复现，先准备基础快照和固定开发数据，再依次运行以下命令。新运行名对应的目录必须尚不存在。若只需重训全量模型，提取特征后可直接执行最后一条命令。只有文件完整的运行目录才可用于离线推理。
+
+```powershell
+.venv/Scripts/python cv_hotel.py
+.venv/Scripts/python cv_features.py --prompts guest guest_flip text
+.venv/Scripts/python cv_reference.py --config cv_marker.json --run marker_repro
+.venv/Scripts/python cv_reference.py --config cv_marker.json --run marker_repro_no_lex --no-lex
+.venv/Scripts/python cv_compare.py --run marker_repro_no_lex
+.venv/Scripts/python cv_compare.py --run marker_repro --without-lex marker_repro_no_lex
+.venv/Scripts/python cv_reference.py --config cv_marker.json --run gpu_cv_marker_repro --refit
+```
+
+## 2026-12-13 多层表示与共享决策头
+
+按固定公开验证集宏平均 F1 选出的 [gpu_depth90](results/gpu_depth90/) 达到 90.185%，原开头复读版为 88.887%。验证准确率为 91.330%，负类召回为 90.984%，正类召回为 91.489%。相对原版，负评多判对 26 条，正评少判对 16 条。完整验证集去掉标签后经预测入口重新推理，1165 条 id、类别与置信度逐条复现。
+
+| 公开测试复测，1165 条 | gpu_opening | gpu_depth90 |
+| --- | ---: | ---: |
+| 宏平均 F1 | 88.506% | 88.755% |
+| 准确率 | 89.957% | 89.871% |
+| 负类召回 | 86.376% | 92.643% |
+| 正类召回 | 91.604% | 88.596% |
+| ECE（15 箱） | 0.03727 | 0.01901 |
+| 单条平均耗时 | 67.78 ms | 72.13 ms |
+
+按未经四舍五入的分数计算，测试宏 F1 增加 0.250 个百分点，配对分层 bootstrap 的 95% 区间为 −1.120 至 +1.671 个百分点。新版多判对 23 条负评，少判对 24 条正评。验证集达到 90%，公开测试集仍低于 90%。同一份测试数据此前已多次用于开发复测。新模型在 6 组诊断中有 5 组两句全对，修正了“位置虽然方便，但我不会推荐这家酒店”，但把“下次来这里出差我会再住这家酒店”判成负评。[逐条对照](results/gpu_depth90/comparison.json) · [测试预测](results/gpu_depth90/test.csv) · [诊断结果](results/gpu_depth90/probes.json)
+
+### 如何复现
+
+使用相同基础快照、固定训练划分及上一轮 `gpu_opening` 的权重与温度。项目根目录下激活 Python 3.13 环境，执行以下命令。复现时使用新运行名，已有的 `gpu_depth90` 可直接用于推理。
+
+```shell
+python train_depth.py --source gpu_opening --run repro_depth90 --seed 42 --device cuda
+python decision.py predict --run gpu_depth90 --device cuda --input data/probes.csv --output results/gpu_depth90/probes.csv
+```
+
+离线迁移需要基础快照、`decision.py`、`depth_head.py`、`hotel.py` 和同一运行目录中的三个文件 `head.safetensors`、`pooling.safetensors`、`metrics.json`。其中 pooling 文件只保存训练集各层特征均值及固定随机生成的层标识向量。预测只需评论文本，id 用来对齐输出。
+
+### 模型和选型口径
+
+使用冻结编码器第 6、12、16、20、22 层，对评论位置的隐藏状态做逐词层归一化，按评论有效长度及两种选项顺序取均值。对每层生成一对表示，在固定层标识向量上分别减去和加上归一化的评论表示。每对都通过同一个 Laya 原生决策头，取两个槽位的分数差，再对五层取平均。全文和开头也使用同一个决策头，按上轮的 60% 与 40% 合并。
+
+原生评分层中选取输出权重绝对值最小的 10 个隐藏单元，每层一对。五对单元使用相反的斜率，共用层标识门控。通过带 L2 正则的最小二乘解析求解训练集残差，正则系数为 0.3。全部可学习参数沿用 Laya 原生头的张量名称和形状；相对源模型共改动 7700 个标量，分布于 `scorer.1.weight`、`scorer.1.bias` 和 `scorer.3.weight`。编码器摘要已复核。训练损失与各层参数见 [config.json](results/gpu_depth90/config.json)。
+
+多层分数占 60%，原全文与开头分数占 40%。按验证集选取决策阈值 0.275，再拟合最终置信度温度。层集合、尺度、融合权重和阈值都经过验证集筛选。固定其余配置，按五折重拟合新增的校准参数，三次划分宏 F1 分别为 90.185%、90.081%、90.081%。该检查只覆盖校准环节。改变层标识向量的种子，在缓存上重新拟合原生评分层，42、43、44 分别为 90.185%、90.185%、89.231%。[验证集指标与阈值](results/gpu_depth90/metrics.json) · [种子复核](results/gpu_depth90/seed_check.json)
+
+## 2026-12-13 宏 F1 92% 可行性实验
+
+本轮以完整验证集宏 F1 选型，目标为 92%，单条耗时没有参与筛选。固定划分与上轮相同。八个新候选的逐条验证预测均按 id 对齐、重新计算宏 F1。最高的新候选为相似异类配对训练的 88.612%，现有 `gpu_opening` 为 88.887%。默认模型仍为 `gpu_opening`，公开测试沿用其已有的 88.506%，本轮没有给新候选做公开测试复测。[完整验证对照](results/f1_92_summary.json)
+
+| 新实验 | 验证宏 F1 |
+| --- | ---: |
+| 随机异类配对加排序损失 | 88.424% |
+| 相似异类配对加排序损失 | 88.612% |
+| 在相似配对上加入训练集五折词级证据的注意力约束 | 88.342% |
+| 在随机配对上加入软宏 F1 梯度 | 88.350% |
+| 直接训练全文与开头的合并分数 | 88.383% |
+| 将一条选项顺序改为原生真假命题，结合开头评分 | 87.720% |
+| 原生决策头读取不同深度的冻结评论统计向量 | 86.802% |
+| 区分明显与褒贬混合的描述，聚合为正负两类 | 85.865% |
+
+相似配对与随机配对使用相同初始头、种子 47、学习率 2e-5、三轮训练及每轮 3725 个正负配对，两者的最佳检查点均为第 1 轮。相似度只在训练文本内计算。词级证据来自每条训练评论所在折之外拟合的字符模型，只用于训练时的注意力损失。四描述模型将两个正向描述的选项概率相加、两个负向描述的概率相加，监督信号仍为原始二分类标签。
+
+复现配对实验可先运行 `python hotel.py training-agreement`，再运行 `python pair_train.py --run repro_rank --pairs similar --epochs 3`，随机对照改用 `--pairs random` 及新的运行名。多深度汇总实验由 `document_bank_trial.py` 单独运行；仅作为固定编码器表示的实验对照。
+
+现有公开测试混淆矩阵对应正类 F1 92.590%、负类 F1 84.421%。在不新增误判的假设下，最有利的纠错分配也需要纠正至少 34 条，宏 F1 才能达到 92%；若同时要求准确率、两类召回严格超过仓库 TF-IDF 基线，至少需要纠正 37 条。两个模型在同一测试集上都错了 61 条，有 56 条由基线判对、当前 Laya 判错。逐条事后选中正确模型的 93.929% 只是两套预测的理想选择结果。验证集等权平均两者校准后的 logit 得到 88.730%，该诊断没有用于部署。[可行性计算](results/f1_92_feasibility.json) · [论文原表及口径对照](F1_REFERENCES.md)
+
 ## 2026-12-12 开头复读版
 
 本轮按完整验证集宏 F1 选出 [gpu_opening](results/gpu_opening/)。它使用上一轮的原生决策头及同一冻结编码器。对清理后至少 65 字、且能在断句标点处截取开头的评论，分别计算全文和开头段的正向减负向 logit 差，再按 60% 全文、40% 开头求和。其余评论只计算全文。两次评分均对两种选项顺序取平均。验证集中 652/1165 条触发复读，温度参数为 1.156929。训练集、验证集和测试集文件的 SHA-256 与上轮一致。
@@ -111,8 +234,10 @@ CPU 对照在迁移时已停止：`results/accum8/train.log` 只到第一轮训�
 以下以 Linux/WSL、Python 3.13、支持 CUDA 的 NVIDIA 驱动为例。先运行 `nvidia-smi` 确认显卡和驱动。项目使用官方 PyTorch 2.9.1 CUDA 12.8 wheel；若驱动不支持，应更新驱动或按官方列表选择兼容的 12.6 wheel，保持 PyTorch 版本一致。
 
 ```bash
+git lfs install
 git clone https://github.com/Kuroneko-avi/homework-xyc.git
 cd homework-xyc
+git lfs pull
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip

@@ -1,0 +1,42 @@
+{
+  "previous_opening": {
+    "validation_macro_f1": 0.8888688366097325,
+    "public_test_macro_f1": 0.8850550964768107
+  },
+  "validation_thresholds_strictly_dominating_both_baseline_recalls": 3,
+  "test": {
+    "min_corrections_to_macro_f1_92_if_no_regressions": 34,
+    "min_corrections_to_macro_f1_92_and_strict_accuracy_and_recalls_if_no_regressions": 37,
+    "baseline_correct_opening_wrong": 56,
+    "opening_correct_baseline_wrong": 53,
+    "both_wrong": 61,
+    "oracle_macro_f1_if_perfectly_selecting_one_of_two_saved_predictions": 0.9392918680233486
+  },
+  "validation": {
+    "baseline_correct_opening_wrong": 44,
+    "opening_correct_baseline_wrong": 62,
+    "both_wrong": 67,
+    "oracle_macro_f1_if_perfectly_selecting_one_of_two_saved_predictions": 0.9322980499097511,
+    "external_baseline_equal_weight_diagnostic": {
+      "n": 1165,
+      "accuracy": 0.9047210300429185,
+      "macro_f1": 0.8873033593298596,
+      "recall_neg_pos": [
+        0.8142076502732241,
+        0.9461827284105131
+      ],
+      "ece15": 0.027084985401390267,
+      "confusion_neg_pos": [
+        [
+          298,
+          68
+        ],
+        [
+          43,
+          756
+        ]
+      ]
+    },
+    "external_baseline_used_in_deployment": false
+  }
+}

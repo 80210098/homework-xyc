@@ -75,7 +75,7 @@ class Features:
             self.summaries = torch.stack(pooled).to(device)
         self.markers = torch.tensor([ex['markers'] for ex in encoded], device=device)
         self.types = torch.tensor([ex['qtype'] for ex in encoded], device=device)
-        self.labels = torch.tensor([np.argmax(ex['target']) for ex in encoded], device=device)
+        self.labels = torch.tensor([int(np.argmax(ex['target']) >= len(ex['target'])//2) for ex in encoded], device=device)
         self.positions = torch.arange(max(lengths), device=device)
         self.lengths = torch.tensor(lengths, device=device)
         self.device = device
@@ -88,6 +88,10 @@ class Features:
         if self.summaries is not None:
             states = inject_summary(states, mask, markers, self.summaries[ix])
         logits, _ = model(states, mask, markers, torch.ones_like(markers, dtype=torch.bool), self.types[ix])
+        if logits.shape[1] > 2:
+            # Supervise only the two known labels. Sum the probabilities of the
+            # alternative descriptions inside each class before cross-entropy.
+            logits = logits.unflatten(1,(2,-1)).logsumexp(-1)
         return logits, self.labels[ix]
 
     @torch.no_grad()
@@ -133,6 +137,8 @@ def main():
     p.add_argument('--valid-limit', type=int, default=0)
     p.add_argument('--train-metrics', action='store_true', help='Score all training rows after each epoch')
     args = p.parse_args()
+    if args.pool_markers and any(len(QUESTIONS[q]['criteria']) != 2 for q in (args.prompt,args.second_prompt) if q):
+        p.error('pool-markers expects exactly two option slots')
     if min(args.grad_accum, args.epochs, args.head_lr) <= 0:
         p.error('epochs, head-lr and grad-accum must be positive')
     if args.stop_after is not None and not 1 <= args.stop_after <= args.epochs:

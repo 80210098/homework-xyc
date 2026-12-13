@@ -1,2 +1,5 @@
 *.csv -text -whitespace
 *.safetensors binary
+results/gpu_cv_marker_refit/references.safetensors filter=lfs diff=lfs merge=lfs -text
+results/gpu_cv_marker_refit/vocab.json binary
+results/cv5/protocol.json -text -whitespace

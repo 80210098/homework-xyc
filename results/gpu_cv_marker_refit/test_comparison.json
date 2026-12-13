@@ -1,0 +1,80 @@
+{
+  "model": "gpu_cv_marker_refit",
+  "n_train": 6600,
+  "verified_rows": 1165,
+  "test_sha256": "cd9cfdd368a1eab4bb6c2fbce11c751aa183a5d5b890dc2a236f550591990fb7",
+  "public_test_previously_used": true,
+  "development_cv_mean": 0.9008062084589896,
+  "test": {
+    "n": 1165,
+    "accuracy": 0.9253218884120171,
+    "macro_f1": 0.9147650583412172,
+    "recall_neg_pos": [
+      0.9100817438692098,
+      0.9323308270676691
+    ],
+    "ece15": 0.021618060658878016,
+    "confusion_neg_pos": [
+      [
+        334,
+        33
+      ],
+      [
+        54,
+        744
+      ]
+    ]
+  },
+  "test_macro_f1_95": [
+    0.8972715767479789,
+    0.9315629662086398
+  ],
+  "interval_note": "10000 paired bootstrap resamples stratified by true class, fixed models and predictions",
+  "comparisons": {
+    "tfidf_refit": {
+      "n_train": 6600,
+      "macro_f1": 0.8860142010511014,
+      "macro_f1_delta": 0.02875085729011584,
+      "paired_delta_95": [
+        0.012540644287593425,
+        0.0454066864373601
+      ],
+      "fixed": 49,
+      "broken": 24,
+      "net_correct_neg_pos": [
+        38,
+        -13
+      ]
+    },
+    "gpu_depth90": {
+      "n_train": 5435,
+      "macro_f1": 0.8875534135600096,
+      "macro_f1_delta": 0.027211644781207633,
+      "paired_delta_95": [
+        0.015148907919237106,
+        0.03951604619984429
+      ],
+      "fixed": 39,
+      "broken": 8,
+      "net_correct_neg_pos": [
+        -6,
+        37
+      ]
+    },
+    "tfidf_old": {
+      "n_train": 5435,
+      "macro_f1": 0.8836021034180543,
+      "macro_f1_delta": 0.0311629549231629,
+      "paired_delta_95": [
+        0.013674147410243238,
+        0.04859913489535603
+      ],
+      "fixed": 53,
+      "broken": 26,
+      "net_correct_neg_pos": [
+        41,
+        -14
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "source": "gpu_opening",
+  "seed": 42,
+  "penalty": 0.3,
+  "anchor_scale": 150.0,
+  "source_head_sha256": "02bbd4466e7ad5cf8616ae1b38e5107b83778806f2494d477ddfcdb7d85b0d13",
+  "encoder_sha256": "eb8d1ed738acc3b7104d0ac54db838e392395634a4afdfb1016d1c863f5d64ed",
+  "data_sha256": {
+    "train": "b235f5062ae08e1d82e90efe8eae6069e1bc336f901fad7aeab9c37096edca19",
+    "valid": "71aaf0cce685c2eb026f4b1f4a41a81be0dddd358bc2884ca7ff133e2052dbd8"
+  },
+  "fit": {
+    "channels": [
+      708,
+      231,
+      749,
+      327,
+      37,
+      65,
+      342,
+      346,
+      315,
+      278
+    ],
+    "training_mse_before": 0.9230139851570129,
+    "training_mse_after": 0.26180127263069153,
+    "max_abs_fit_residual": 6.157159805297852e-05
+  },
+  "torch": "2.9.1+cu128",
+  "device": "cuda",
+  "depths": [
+    6,
+    12,
+    16,
+    20,
+    22
+  ],
+  "prompts": [
+    "guest",
+    "guest_flip"
+  ],
+  "excerpt_kind": "opening",
+  "excerpt_weight": 0.4,
+  "amplitude": 300.0,
+  "depth_weight": 0.6,
+  "target_center": 0.15,
+  "main_temperature": 1.156929189983977
+}

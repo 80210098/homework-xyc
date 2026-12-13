@@ -1,12 +1,16 @@
 # 酒店评论情感判断：离线 PK 预演
 
-**当前验证宏 F1 最高的版本是 [gpu_opening](results/gpu_opening/)**。固定验证集宏 F1 为 **88.887%**，公开测试复测为 **88.506%**。上一版 `gpu_weighted` 分别为 88.299%、88.479%。新版复用同一决策头，在能划分的长评论上结合全文和开头分数。测试净多判对 1 条，本机实测单条平均耗时由 35.0 ms 增至 67.8 ms。字符 TF-IDF 测试基线为 88.360%。公开测试集经过多轮开发复测，正式 PK 待教师独立数据验证。[完整对照与复现命令](HANDOFF.md)
+**[gpu_cv_marker_refit](results/gpu_cv_marker_refit/) 在 1,165 条公开测试评论上的宏 F1 为 91.477%，准确率为 92.532%。** 使用相同 6,600 条开发评论重训的 TF-IDF 加逻辑回归基线为 88.601%，宏 F1 相差 2.875 个百分点。开发集分层五折平均宏 F1 分别为 90.081% 和 87.684%。公开测试集在项目历史中已有多次复测，正式 PK 仍需教师独立数据。[测试对照](results/gpu_cv_marker_refit/test_comparison.json) · [五折结果](results/cv5/marker/summary.json) · [复现与迁移](HANDOFF.md)
 
-本机离线预测可运行 `.venv\Scripts\python decision.py predict --run gpu_opening --device cuda --input data/probes.csv --output results/gpu_opening/probes.csv`。输入 CSV 需要 `review`，可带 `id`；输出 `id,label,confidence`。迁移机器后先按交接文档恢复指定基础快照，推理从同一运行目录读取决策头权重及校准参数。使用 `--run gpu_weighted` 可以运行上轮的全文版本。
+完整模型的参考库由 Git LFS 管理。克隆后在仓库根目录运行 `git lfs pull`，按 [交接文档](HANDOFF.md) 安装依赖并用 `python download_model.py` 恢复指定基础快照。运行 `python verify_reference.py --run gpu_cv_marker_refit --device cuda` 可核验文件摘要与诊断预测。输入 CSV 只需 `review`，可带 `id`。此方案使用冻结 Laya 表示和字符特征构建训练参考库，正式 PK 前需确认教师对该输入方式的要求。
+
+**历史固定划分**下，[gpu_depth90](results/gpu_depth90/) 的验证宏 F1 为 90.185%，公开测试复测为 88.755%。上一版 `gpu_opening` 分别为 88.887%、88.506%。字符 TF-IDF 测试基线为 88.360%。公开测试集经过多轮开发复测，正式 PK 待教师独立数据验证。
+
+本机离线预测可运行 `.venv\Scripts\python decision.py predict --run gpu_depth90 --device cuda --input data/probes.csv --output results/gpu_depth90/probes.csv`。输入 CSV 需要 `review`，可带 `id`，输出为 `id,label,confidence`。迁移机器后先恢复指定基础快照，并携带运行目录中的 `head.safetensors`、`pooling.safetensors` 和 `metrics.json`。使用 `--run gpu_opening` 或 `--run gpu_weighted` 可运行之前的两个版本。
 
 **换到 NVIDIA GPU 机器请先读 [HANDOFF.md](HANDOFF.md)**：包含 CUDA 安装、权重恢复、一键对照实验、旧成绩和续训限制。仓库附已完成的 CPU 全量决策头；基础模型由 `python download_model.py` 下载。下文保留 CPU 预演复现方式。
 
-标签 `0=负向，1=正向`。本地划分不是教师固定划分，不据此声称正式成绩。教师发包后替换数据适配层、核对编号与输出格式并从原始快照重新训练；不要把预演头直接作为无泄漏的正式模型。训练集以外的文本不参加拟合分类器，验证集用于挑选检查点和拟合温度；不根据测试分数改参数。
+标签 `0=负向，1=正向`。本地使用公开预演数据。教师发包后需替换数据适配层，核对编号与输出格式，从原始快照重新训练。在固定划分实验中，验证集用于挑选检查点和拟合温度。五折实验在各自的训练部分建立参考库并划分内部校准集。两种流程均不根据测试分数改参数。
 
 ## 运行
 

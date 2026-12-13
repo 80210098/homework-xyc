@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "splits": 5,
+  "split_sha256": {
+    "train": "b235f5062ae08e1d82e90efe8eae6069e1bc336f901fad7aeab9c37096edca19",
+    "valid": "71aaf0cce685c2eb026f4b1f4a41a81be0dddd358bc2884ca7ff133e2052dbd8"
+  },
+  "n": 6600,
+  "order": [
+    "train",
+    "valid"
+  ],
+  "fold_sha256": "1217598a81e5f61353074916128d19c02c08bc30b9da870c42f800a65caefe0a"
+}
