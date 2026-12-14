@@ -1,4 +1,12 @@
 .venv/
+/PK工具箱*.zip
+/PK工具箱/runtime/
+/PK工具箱/教师数据/
+/PK工具箱/运行记录/
+/PK工具箱/日志/
+/PK工具箱/预测结果/
+/PK工具箱/server_runs/
+/PK工具箱/results/
 __pycache__/
 *.pyc
 vendor/

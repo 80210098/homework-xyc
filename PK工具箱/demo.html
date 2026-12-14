@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>栖语 · 酒店评论情感分析</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f3;color:#193e3a;font:15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif}
+main,header>div{width:min(1140px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid #e5e9e4}
+header>div,.row,nav,.line{display:flex;align-items:center;gap:12px}
+header>div{height:74px}
+.grow{flex:1}
+.brand{font-size:23px;letter-spacing:3px}
+.small,small{font-size:13px;color:#657c77}
+.mono{font:12px ui-monospace,monospace;letter-spacing:.6px}
+.tag{padding:5px 11px;background:#e6f4ed;border-radius:18px;color:#176e59;font-size:13px}
+.tag:before{content:'';display:inline-block;background:#2c9e74;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:2px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#e8efe6;margin:26px 0 16px;border-radius:22px;padding:38px 42px}
+.scene{mask-image:linear-gradient(90deg,transparent,#000 35%);position:absolute;right:0;top:0;height:100%;z-index:-1}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#e8efe6 29%,transparent 64%);z-index:-1}
+.hero .mono{letter-spacing:2px;color:#377463;font-weight:600}
+h1{font-size:clamp(28px,3vw,38px);margin:10px 0 5px;letter-spacing:1px}
+p{margin:0}
+h2{font-size:18px;margin:0}
+button,textarea,select{font:inherit;color:inherit}
+button,select,.upload{cursor:pointer}
+button{background:none;border:0;padding:0}
+button:disabled{cursor:wait;opacity:.6}
+nav{gap:32px;border-bottom:1px solid #dce3dd;margin-bottom:21px}
+nav button{padding:14px 2px;font-size:16px;color:#627873;border-bottom:3px solid transparent;display:flex;align-items:center;gap:8px}
+nav .on{color:#086857;font-weight:650;border-color:#117964}
+button:hover{color:#069077}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+article{background:white;border-radius:18px;padding:26px 28px;border:1px solid #e2e7e1;box-shadow:0 4px 14px #25392204}
+textarea{display:block;background:#fafbf9;border:1px solid #dce5df;padding:16px 18px;font-size:17px;line-height:1.85;resize:vertical;width:100%;height:145px;border-radius:12px;margin:20px 0 10px;outline-color:#2b937f}
+textarea:focus{background:white}
+.primary{padding:12px 23px;background:#126858;color:white;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:16px;font-weight:600}
+.primary:hover{background:#0c5145;color:white}
+.bottom{margin-top:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button,select{font-size:13px;background:#fff;border:1px solid #dce5df;border-radius:8px;padding:6px 11px}
+.chips button:hover,.chips .active{background:#edf6f0;border-color:#9ccbbb;color:#186654}
+.result{display:flex;align-items:center;gap:26px;margin:24px 0}
+.gauge{width:128px;aspect-ratio:1;border-radius:100%;background:conic-gradient(var(--c) var(--p),#edf1ed 0);display:grid;place-items:center;flex:none}
+.gauge>div{border-radius:50%;display:grid;align-content:center;text-align:center;width:calc(100% - 20px);height:calc(100% - 20px);background:white}
+.gauge b{font-size:26px;letter-spacing:-1px}
+.pos{color:#14836b}
+.neg{color:#c75a43}
+.verdict{font-size:25px;font-weight:650;margin-bottom:6px}
+.bar{height:9px;border-radius:9px;overflow:hidden;background:#e69278;margin:10px 0 18px}
+.bar div{background:#23967c;height:100%}
+.line{border-top:1px solid #e9edea;padding-top:16px;gap:7px;flex-wrap:wrap}
+mark{background:#fce9df;color:#a54932;border-radius:5px;padding:2px 6px;font-size:14px}
+mark.turn{background:#fdf1ce;color:#93630d}
+.samples{margin-top:20px}
+.samples button{display:block;text-align:left;padding:12px 0;width:100%;border-bottom:1px solid #edf1ef}
+.samples button:last-child{border:0}
+.samples span{color:#65827b;margin-right:18px;font-size:13px}
+.samples i{float:right;font-style:normal}
+.pair textarea{height:118px}
+.pair .result{margin-bottom:10px}
+.upload{display:block;border:1px dashed #81af9e;background:#f4f9f6;padding:36px 10px;text-align:center;margin:18px 0;border-radius:12px}
+.scroll{overflow:auto;max-height:400px}
+table{width:100%;text-align:left;border-collapse:collapse}
+td,th{border-bottom:1px solid #e7ede9;padding:10px;min-width:84px}
+td:nth-child(2){min-width:230px;overflow-wrap:anywhere}
+footer{text-align:center;padding:26px 0;color:#657c77;font-size:12px}
+#error:not(:empty){margin:10px 0;background:#fff0e8;padding:10px 16px;color:#ad462d;border-radius:8px}
+svg.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.wrap{flex-wrap:wrap}
+
+@media(max-width:940px){.grid{grid-template-columns:1fr}
+.hero{padding:26px}
+.hero:after{background:linear-gradient(90deg,#e8efe6 30%,#e8efe6bb 50%,transparent)}
+.scene{right:-100px}
+.result{justify-content:center}
+.desktop{display:none}
+}
+
+@media(max-width:600px){header>div{height:60px}
+.brand{font-size:19px}
+.hero{padding:20px;height:204px;margin:15px 0 6px}
+.scene{height:135px;top:auto;bottom:0;right:-25px}
+.hero:after{background:linear-gradient(#e8efe6 33%,transparent 71%)}
+.hero p{display:none}
+h1{font-size:26px;margin:4px 0}
+nav{gap:0;justify-content:space-between}
+nav button{font-size:14px;gap:5px}
+article{padding:18px}
+.bottom{flex-wrap:wrap;margin-top:15px}
+.primary{padding:11px 20px}
+.result{gap:16px}
+.gauge{width:116px}
+.verdict{font-size:21px}
+.samples span{display:block}
+.samples i{display:none}
+.tag{font-size:12px}
+}
+
+</style>
+<header>
+<div>
+<svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#126858"/>
+<path d="M8 24 18 11 30 25H14l8-10 10 12M9 30h21" fill="none" stroke="#fbfaf1" stroke-width="2.1" stroke-linejoin="round"/><circle cx="27" cy="11" r="3" fill="#f2be71"/></svg><b class="brand">栖语</b><span class="desktop small">酒店评论分析工作台</span>
+<div class="grow"></div><span class="mono desktop">LAYA · 322M</span><span class="tag" id="status">正在连接</span></div></header>
+<main>
+<section class="hero">
+<svg class="scene" viewBox="0 0 800 212" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9ebe6"/><stop offset=".68" stop-color="#fdf2d9"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#afd4c6"/><stop offset="1" stop-color="#77ad9f"/></linearGradient><pattern id="windows" width="24" height="22" patternUnits="userSpaceOnUse">
+<path fill="#34605a" d="M5 2h10v14H5z"/>
+<path fill="#ffcf84" d="M6 3h3v11H6zm5 0h3v11h-3z"/>
+<path stroke="#987351" d="M3 17h14"/></pattern><g id="pine">
+<path fill="currentColor" d="M0 0l-9 26 4-1-9 19 7-2-11 22 16-2v10h4V62l16 2L7 42l7 2-9-19 4 1z"/></g><g id="tower">
+<path fill="#fae3b8" d="M0 0h70v79H0z"/>
+<path fill="#d49a64" d="M70 0h26v79H70z"/>
+<path fill="url(#windows)" d="M0 0h70v74H0z"/>
+<path fill="#234e49" d="M-9 1l43-37L79 1z"/>
+<path fill="#39655b" d="M34-36h25L104 1H79z"/>
+<path fill="#ffe7b8" d="M3-3l31-27L66-3z"/><circle cx="34" cy="-13" r="5" fill="#39655b"/></g></defs>
+<path fill="url(#sky)" d="M0 0h800v212H0z"/><circle cx="392" cy="78" r="41" fill="#f5bc73"/>
+<path fill="#fffae8" d="M280 65h148l-23-3h-48q-29-12-47 0zm245-38h170l-80-3-25-5-30 5z"/>
+<path fill="#bdd5bf" d="M0 105L210 35l40 11 13-3 108 58 36-11 36 7 84-38 27 8 52-27 47 13L770 8l30 9v145H0z"/>
+<path fill="#8eb8a7" d="M90 116l130-50 24 12 23-7 114 48 116-49 37 13 52-13 125-54 89 30v115H0z"/>
+<path fill="#538e81" d="M0 107q160-65 255 0l135 45 135-45L688 63l112-48v154H0z"/>
+<path fill="url(#lake)" d="M0 149h800v63H0z"/>
+<path d="M260 155h246m-210 10h120m-48 8h92m-179 14h122m-58 14h145" stroke="#f5e4b7" stroke-width="3"/>
+<path d="M277 31q10 0 13 7 3-7 14-7m4 15q6 0 9 5 3-5 9-5m130-18q9 0 13 7 4-7 12-7" fill="none" stroke="#49736b" stroke-width="2"/>
+<g color="#336d5d"><use href="#pine" x="481" y="83"/><use href="#pine" x="502" y="61"/><use href="#pine" x="696" y="47"/><use href="#pine" x="728" y="37"/></g>
+<path fill="#f6d4a4" d="M490 100h207v52H490z"/>
+<path fill="#386258" d="M475 105l31-33h172l33 33z"/>
+<path fill="url(#windows)" d="M490 109h202v42H490z"/><use href="#tower" transform="translate(520 89) scale(.79)"/><use href="#tower" x="591" y="68"/>
+<path fill="#965538" d="M620 125h14v24h-14z"/>
+<path fill="#f9dcab" d="M570 103h11v45h-11zm98 0h8v45h-8z"/>
+<path fill="#254f46" d="M433 153q49-18 87-6l150-4q70-30 130-19v42l-270-7z"/>
+<g color="#20584c"><use href="#pine" x="469" y="81"/><use href="#pine" x="706" y="76"/><use href="#pine" transform="translate(735 31) scale(1.8)"/><use href="#pine" transform="translate(774 3) scale(2.2)"/></g>
+<path d="M484 164h162m-128 6h200m-160 8h77m-134 9h156m-130 9h45" stroke="#508d7b" stroke-width="3"/>
+<path fill="#17483f" d="M528 212q158-22 227-70l45-7v77z"/><g color="#123e38"><use href="#pine" transform="translate(756 80) scale(2)"/><use href="#pine" transform="translate(703 115) scale(1.5)"/><use href="#pine" transform="translate(799 43) scale(2.4)"/></g></svg>
+<div class="mono">SENTIMENT LAB &nbsp; / &nbsp; 01</div><h1>酒店评论情感分析</h1><p style="color:#456b62">识别住客的评价倾向，观察否定与转折如何改变判断。</p>
+</section>
+<nav>
+<button class="on">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h5"/></svg>单条分析</button>
+<button>
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M4 8h16l-5-5M20 16H4l5 5"/></svg>句对实验</button>
+<button>
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M3 4h18v16H3zM3 10h18M9 10v10M3 15h18"/></svg>批量预测</button></nav>
+<div id="error" role="alert"></div>
+<section id="single">
+<div class="grid">
+<article>
+<div class="row"><h2 class="grow">评论内容</h2>
+<button id="clear" class="small">清空</button></div>
+<textarea id="text" aria-label="评论内容" maxlength="20000" placeholder="在这里输入一条住客评论…"></textarea>
+<div class="row small"><span class="grow" id="count"></span><span class="desktop">Ctrl / ⌘ + Enter</span></div>
+<div class="row bottom">
+<div class="chips grow" id="chips"></div>
+<button class="primary" id="go">开始分析 <span>→</span></button></div>
+</article>
+<article>
+<div class="row"><h2 class="grow">分析结果</h2><span class="small" id="time"></span></div>
+<div id="output" aria-live="polite"></div>
+</article></div>
+<article class="samples">
+<div class="row"><h2 class="grow">试试这些评论</h2><small>点击即可分析</small></div>
+<div id="examples"></div>
+</article>
+</section>
+<section id="pair" hidden>
+<div class="row wrap" style="margin-bottom:16px"><select id="pick" aria-label="选择对照句"></select><span class="grow small">两条评论独立评分，标签仅用于核对。</span>
+<button class="primary" id="compare">对比分析 →</button></div>
+<div class="grid pair" style="grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))"></div>
+</section>
+<section id="batch" hidden>
+<article><h2>批量预测</h2><label class="upload"><b>选择 CSV 文件</b><br><small>UTF-8 · 必须包含 review 列，id 可选 · 最多 2000 条 / 6 MB</small><input hidden id="file" type="file" accept=".csv"></label>
+<div class="row wrap"><span id="progress" class="grow small">文件仅在本机处理</span>
+<button id="stop" hidden>停止</button>
+<button id="download" hidden>导出 CSV</button>
+<button id="start" class="primary">开始预测 →</button></div>
+<div class="scroll"><table hidden id="table"><thead><tr><th>ID</th><th>评论</th><th>预测</th><th>置信度</th></tr></thead><tbody></tbody></table></div>
+</article>
+</section>
+<footer id="foot"></footer></main>
+<script>
+const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('nav button')];
+let info, pending=false, results=[], stop=false;
+const pct=n=>(100*n).toFixed(1)+'%', mood=n=>n?'正向':'负向';
+async function api(path,text){
+ const r=await fetch('/'+path,text===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+ if(r.status===403)throw Error('请使用终端显示的本机地址访问。');
+ const data=await r.json();if(!r.ok)throw Error(data.error);return data;
+}
+async function task(fn){
+ if(pending)return;pending=true;$('error').textContent='';
+ const controls=[...document.querySelectorAll('button:not(#stop),select,textarea,input')];controls.forEach(c=>c.disabled=true);
+ try{await fn()}catch(e){$('error').textContent=e.message==='Failed to fetch'?'服务连接中断，请检查本地终端。':e.message}
+ finally{pending=false;controls.forEach(c=>c.disabled=false);$('stop').hidden=true}
+}
+function render(r,text){
+ const p=r.label?r.confidence:1-r.confidence;
+ const terms=[...new Set(text.match(/不过|但是|然而|虽然|可是|尽管|只是|却|但|不会|不再|没有|并非|无法|不|没|无|未/g)||[])];
+ const labels=terms.map(w=>`<mark class="${/^(不(?!过)|没|无|未|并非)/.test(w)?'':'turn'}">${w}</mark>`).join('');
+ return `<div class="result"><div class="gauge" style="--p:${pct(r.confidence)};--c:${r.label?'#23967c':'#db7c60'}"><div><b>${pct(r.confidence)}</b><small>置信度</small></div></div><div><div class="verdict ${r.label?'pos':'neg'}">${mood(r.label)}评价</div><small>模型预测 · ${r.label?'好评':'差评'}</small></div></div><div class="row"><span class="pos grow">正向 ${pct(p)}</span><span class="neg">负向 ${pct(1-p)}</span></div><div class="bar"><div style="width:${pct(p)}"></div></div><div class="line small">词表匹配 ${labels||' · 未发现否定或转折词'}</div>`;
+}
+function edit(){
+ $('count').textContent=Array.from($('text').value).length+' 字';$('time').textContent='';$('error').textContent='';
+ $('output').innerHTML='<p class="small" style="padding:72px 0;text-align:center">输入评论后，点击「开始分析」查看结果。</p>';
+ document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('active',b.title===$('text').value));
+}
+async function single(text){
+ $('text').value=text;edit();$('output').textContent='正在分析…';
+ try{const r=await api('infer',text);$('output').innerHTML=render(r,text);$('time').textContent=r.ms==null?'已保存的预测':`${r.ms.toFixed(2)} ms`}
+ catch(e){edit();throw e}
+}
+$('text').oninput=edit;$('clear').onclick=()=>{$('text').value='';edit();$('text').focus()};
+$('go').onclick=()=>task(()=>single($('text').value));
+$('text').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('go').click()}};
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((t,j)=>{t.classList.toggle('on',i===j);$(['single','pair','batch'][j]).hidden=i!==j});$('error').textContent=''});
+function pair(){
+ const box=document.querySelector('.pair');box.replaceChildren();
+ for(let j=0;j<2;j++){
+  const p=info.probes[2*Number($('pick').value)+j];const card=document.createElement('article');
+  card.innerHTML=`<h2>评论 ${j?'B':'A'}</h2><textarea aria-label="评论 ${j?'B':'A'}" maxlength="20000"></textarea><small></small><div class="answer"></div>`;
+  const input=card.querySelector('textarea');input.value=p.review;
+  input.oninput=()=>{card.querySelector('small').textContent=input.value===p.review?'样例标签：'+mood(+p.label):'自定义评论';card.querySelector('.answer').replaceChildren()};input.oninput();box.append(card)
+ }
+}
+$('pick').onchange=pair;
+$('compare').onclick=()=>task(async()=>{
+ for(const card of document.querySelectorAll('.pair article')){
+  const text=card.querySelector('textarea').value, out=card.querySelector('.answer');out.replaceChildren();out.innerHTML=render(await api('infer',text),text)
+ }
+});
+function resetBatch(){results=[];$('download').hidden=true;$('table').hidden=true;document.querySelector('tbody').replaceChildren()}
+$('file').onchange=()=>{resetBatch();$('progress').textContent=$('file').files[0]?.name||'请选择文件'};
+$('stop').onclick=()=>{stop=true};
+$('start').onclick=()=>task(async()=>{
+ const f=$('file').files[0];if(!f||f.size>6000000)throw Error('请选择不超过 6 MB 的 CSV 文件。');
+ resetBatch();stop=false;const rows=await api('csv',new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()));
+ $('stop').hidden=false;$('table').hidden=false;let pos=0;
+ for(const row of rows){
+  if(stop)break;
+  const r=await api('infer',row.review);pos+=r.label;results.push([row.id,r.label,r.confidence]);
+  const tr=document.querySelector('tbody').insertRow();for(const cell of [row.id,row.review,mood(r.label),pct(r.confidence)])tr.insertCell().textContent=cell;
+  $('progress').textContent=`${results.length} / ${rows.length} 条 · 正向 ${pos} · 负向 ${results.length-pos}`;
+ }
+ if(results.length===rows.length)$('download').hidden=false;else $('progress').textContent+=' · 已停止，未导出';
+});
+$('download').onclick=()=>{
+ const csv=results.map(([id,l,c])=>`"${id.replaceAll('"','""')}",${l},${c}`).join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeffid,label,confidence\r\n',csv],{type:'text/csv;charset=utf-8'}));link.download='predictions.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+};
+task(async()=>{
+ info=await api('info');$('status').textContent=info.replay?'样例回放 · 非实时':'本地推理 · '+info.device;
+ $('foot').textContent='Laya-Multilingual   /   '+info.run+'   ·   词表匹配仅作提示，不代表模型判断依据';
+ info.probes.forEach((p,i)=>{if(i%2===0)$('pick').add(new Option(`${p.pair.toUpperCase()} · ${p.kind}`,i/2))});pair();
+ for(const [i,name] of [[8,'弱否定'],[3,'否定'],[5,'转折'],[7,'转折保留'],[1,'否定意愿'],[10,'转折翻转']]){
+  const b=document.createElement('button'), text=info.probes[i].review;b.title=text;b.onclick=()=>task(()=>single(text));
+  if(i===8||i===3||i===5){b.textContent=name;$('chips').append(b)}else{b.innerHTML='<i>↗</i><span>'+name+'</span>';b.append(text);$('examples').append(b)}
+ }
+ await single(info.probes[8].review)
+});
+</script></html>

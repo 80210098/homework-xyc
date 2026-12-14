@@ -1,0 +1,14 @@
+﻿在 PK工具箱 内执行。路径示例中 input 只放 test.csv 或 train.csv、valid.csv、test.csv。输出路径必须为新文件且在输入目录外。原始表头建议 id,review,label，测试文件无需 label。
+
+Windows 64 位离线包已展开，runtime 含 Python、PyTorch CUDA 及 Laya 等，wheels 含 Excel 依赖，vendor/laya 为本地快照。无需 pip。GPU 需要兼容的本机驱动。
+.\runtime\python.exe -E -s -B -X utf8 -u server.py input output.csv
+
+其他已配好 Python 3.13、PyTorch 2.9.1 和 requirements.txt 依赖的服务器可运行
+python3.13 -B -X utf8 -u server.py input output.csv
+Windows runtime 不能复制成 Linux 环境。未获得教师服务器操作系统、调用协议及提交模板，未在该机器测试。
+
+可追加 --text 评论 --id 编号 --label 情感 --positive 好评
+可追加 --id-name id --label-name prediction --conf-name - --neg 0 --pos 1
+可追加 --prob positive 或 --encoding utf-8-sig
+数据列名选项对所有输入表生效。通过输出扩展名选择 csv、tsv、xlsx、json、jsonl。默认只有测试文件走原版快照，三文件走原生头。仅获授权可在测试模式追加 --allow-public，或三文件模式追加 --approve-e02。二者不要同时使用。
+程序按顺序检查、必要时训练、预测、回读核验。退出码 0 成功。运行记录默认在 server_runs。逐步命令查 toolbox.py --help。
