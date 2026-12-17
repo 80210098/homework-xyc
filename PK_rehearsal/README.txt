@@ -1,0 +1,1 @@
+仅供公开预演。Windows x64 + NVIDIA 驱动。双击 start_demo.bat 启动网页，Ctrl+C 停止。将 UTF-8 CSV 拖到 predict.bat 或双击处理 input.csv。输入 review，可带 id。输出 predictions_时间.csv，id,label,confidence，0负1正。禁止当作正式模型。

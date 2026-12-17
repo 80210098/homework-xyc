@@ -1,0 +1,71 @@
+{
+  "views": [
+    {
+      "prompts": [
+        "guest",
+        "guest_flip"
+      ],
+      "pool": "mean",
+      "depths": [
+        1,
+        3,
+        6,
+        9,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "weight": 0.45
+    },
+    {
+      "prompts": [
+        "text"
+      ],
+      "pool": "mean",
+      "depths": [
+        1,
+        3,
+        6,
+        9,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "weight": 0.15
+    },
+    {
+      "prompts": [
+        "guest",
+        "guest_flip"
+      ],
+      "pool": "markers",
+      "depths": [
+        6,
+        9,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "weight": 0.4
+    }
+  ],
+  "gamma": 1,
+  "lex": {
+    "ngram": [
+      1,
+      3
+    ],
+    "min_df": 2
+  },
+  "lex_weight": 0.35,
+  "penalty": 0.005,
+  "class_exponent": 0.56
+}

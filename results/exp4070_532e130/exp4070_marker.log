@@ -1,0 +1,82 @@
+Sun Dec 13 19:01:59 2026 65240662016 ['guest', 'guest_flip', 'text']
+Loaded 6600 reviews
+Inner 1 temperature 1.1948834381197504 loss 0.12390170246362686
+Fold 1 {'n': 1320, 'accuracy': 0.9136363636363637, 'macro_f1': 0.9002217294900221, 'recall_neg_pos': [0.8677884615384616, 0.9347345132743363], 'ece15': 0.02606620771629454, 'confusion_neg_pos': [[361, 55], [59, 845]]}
+Inner 2 temperature 1.189244531052407 loss 0.12301257252693176
+Fold 2 {'n': 1320, 'accuracy': 0.9227272727272727, 'macro_f1': 0.9108389246633944, 'recall_neg_pos': [0.8867469879518072, 0.9392265193370166], 'ece15': 0.024157989683169394, 'confusion_neg_pos': [[368, 47], [55, 850]]}
+Inner 3 temperature 1.1866733399799754 loss 0.12294110655784607
+Fold 3 {'n': 1320, 'accuracy': 0.9037878787878788, 'macro_f1': 0.8910720539779429, 'recall_neg_pos': [0.8939759036144578, 0.9082872928176795], 'ece15': 0.01743760547641693, 'confusion_neg_pos': [[371, 44], [83, 822]]}
+Inner 4 temperature 0.9736295187551531 loss 0.12854056060314178
+Fold 4 {'n': 1320, 'accuracy': 0.9166666666666666, 'macro_f1': 0.9040897909791561, 'recall_neg_pos': [0.8819277108433735, 0.932596685082873], 'ece15': 0.017922439234614496, 'confusion_neg_pos': [[366, 49], [61, 844]]}
+Inner 5 temperature 1.149772553579191 loss 0.12456319481134415
+Fold 5 {'n': 1320, 'accuracy': 0.9121212121212121, 'macro_f1': 0.8978085431844331, 'recall_neg_pos': [0.8554216867469879, 0.938121546961326], 'ece15': 0.012269359489124955, 'confusion_neg_pos': [[355, 60], [56, 849]]}
+exp4070_marker [0.90022173 0.91083892 0.89107205 0.90408979 0.89780854] mean 0.9008062084589896 sd 0.0073402773249584986
+{
+  "baseline": "tfidf",
+  "candidate": "exp4070_marker",
+  "verified_oof_rows": 6600,
+  "mean_delta": 0.02396600140827978,
+  "fold_deltas": [
+    0.02484417313892806,
+    0.013504910892725541,
+    0.021628422462318442,
+    0.03146778932489647,
+    0.02838471122253039
+  ],
+  "candidate_mean_bootstrap_95": [
+    0.8930095354326114,
+    0.9083633746180007
+  ],
+  "paired_bootstrap_95": [
+    0.01611509399216838,
+    0.03210632795773416
+  ],
+  "resampling": "10000 draws within fold and class, fixed OOF predictions; excludes retraining and model selection",
+  "negation_pattern": "不|没|无|未|别|勿|并非|毫无|从未|难以",
+  "contrast_pattern": "但|然而|不过|可是|虽然|尽管|却|只是|反而|美中不足|可惜|遗憾",
+  "pooled_keyword_groups": {
+    "all": {
+      "n": 6600,
+      "n_neg": 2076,
+      "tfidf": 0.8768988324784641,
+      "candidate": 0.9007890564364018,
+      "fixed": 314,
+      "broken": 206
+    },
+    "neither": {
+      "n": 626,
+      "n_neg": 116,
+      "tfidf": 0.8350461133069829,
+      "candidate": 0.8672552201666126,
+      "fixed": 23,
+      "broken": 15
+    },
+    "negation_only": {
+      "n": 2961,
+      "n_neg": 1100,
+      "tfidf": 0.8819838960873452,
+      "candidate": 0.9091226923051261,
+      "fixed": 149,
+      "broken": 83
+    },
+    "contrast_only": {
+      "n": 168,
+      "n_neg": 25,
+      "tfidf": 0.7329565524549628,
+      "candidate": 0.7999841257242639,
+      "fixed": 6,
+      "broken": 3
+    },
+    "both": {
+      "n": 2845,
+      "n_neg": 835,
+      "tfidf": 0.8756748142885444,
+      "candidate": 0.8945165185948953,
+      "fixed": 136,
+      "broken": 105
+    }
+  }
+}
+{'experiment_name': 'exp4070_marker', 'config_path': 'results/exp4070_532e130/exp4070_marker.json', 'lex_weight': 0.35, 'penalty': 0.06, 'class_exponent': 0.56, 'view_weights': '[0.45, 0.15, 0.4]', 'status': 'complete', 'fold1_f1': np.float64(0.9002217294900221), 'fold2_f1': np.float64(0.9108389246633944), 'fold3_f1': np.float64(0.8910720539779429), 'fold4_f1': np.float64(0.9040897909791561), 'fold5_f1': np.float64(0.8978085431844331), 'mean_macro_f1': np.float64(0.9008062084589896), 'std_macro_f1': np.float64(0.0073402773249584986), 'pooled_oof_macro_f1': 0.9007890564364018, 'accuracy': 0.9137878787878788, 'negative_recall': 0.8771676300578035, 'positive_recall': 0.9305923961096375, 'ece15': 0.0088765635705109, 'nll': np.float64(0.21538905762794708), 'train_time': 135.75866920000044, 'inference_ms': 102.63315937493189}
+Sun Dec 13 19:05:09 2026 64940982272 ['guest', 'guest_flip', 'text']
+{'experiment_name': 'exp4070_marker', 'config_path': 'results/exp4070_532e130/exp4070_marker.json', 'lex_weight': 0.35, 'penalty': 0.06, 'class_exponent': 0.56, 'view_weights': '[0.45, 0.15, 0.4]', 'status': 'complete', 'fold1_f1': np.float64(0.9002217294900221), 'fold2_f1': np.float64(0.9108389246633944), 'fold3_f1': np.float64(0.8910720539779429), 'fold4_f1': np.float64(0.9040897909791561), 'fold5_f1': np.float64(0.8978085431844331), 'mean_macro_f1': np.float64(0.9008062084589896), 'std_macro_f1': np.float64(0.0073402773249584986), 'pooled_oof_macro_f1': 0.9007890564364018, 'accuracy': 0.9137878787878788, 'negative_recall': 0.8771676300578035, 'positive_recall': 0.9305923961096375, 'ece15': 0.0088765635705109, 'nll': np.float64(0.21538905762794708), 'train_time': 135.75866920000044, 'inference_ms': 102.63315937493189}

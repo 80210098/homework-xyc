@@ -1,0 +1,80 @@
+Sun Dec 13 19:12:07 2026 64041943040 ['guest', 'guest_flip', 'text']
+Loaded 6600 reviews
+Inner 1 temperature 1.1895043516021535 loss 0.1306835263967514
+Fold 1 {'n': 1320, 'accuracy': 0.9106060606060606, 'macro_f1': 0.8967207375423036, 'recall_neg_pos': [0.8629807692307693, 0.9325221238938053], 'ece15': 0.019055978226980352, 'confusion_neg_pos': [[359, 57], [61, 843]]}
+Inner 2 temperature 1.1789981837320906 loss 0.12962017953395844
+Fold 2 {'n': 1320, 'accuracy': 0.921969696969697, 'macro_f1': 0.9099072235243133, 'recall_neg_pos': [0.8843373493975903, 0.9392265193370166], 'ece15': 0.025144445333244583, 'confusion_neg_pos': [[367, 48], [55, 850]]}
+Inner 3 temperature 1.1812419722965466 loss 0.1297144740819931
+Fold 3 {'n': 1320, 'accuracy': 0.9053030303030303, 'macro_f1': 0.8926613543795143, 'recall_neg_pos': [0.8939759036144578, 0.9104972375690608], 'ece15': 0.01323871821311333, 'confusion_neg_pos': [[371, 44], [81, 824]]}
+Inner 4 temperature 0.9670540895975355 loss 0.13568581640720367
+Fold 4 {'n': 1320, 'accuracy': 0.9151515151515152, 'macro_f1': 0.9024688882086574, 'recall_neg_pos': [0.8819277108433735, 0.9303867403314917], 'ece15': 0.019037131097032985, 'confusion_neg_pos': [[366, 49], [63, 842]]}
+Inner 5 temperature 1.1521554071920102 loss 0.13121619820594788
+Fold 5 {'n': 1320, 'accuracy': 0.9113636363636364, 'macro_f1': 0.8964462226406213, 'recall_neg_pos': [0.8457831325301205, 0.9414364640883978], 'ece15': 0.013052146600106364, 'confusion_neg_pos': [[351, 64], [53, 852]]}
+exp4070_lex25 [0.89672074 0.90990722 0.89266135 0.90246889 0.89644622] mean 0.899640885259082 sd 0.006723880674346369
+{
+  "baseline": "tfidf",
+  "candidate": "exp4070_lex25",
+  "verified_oof_rows": 6600,
+  "mean_delta": 0.02280067820837206,
+  "fold_deltas": [
+    0.021343181191209593,
+    0.012573209753644399,
+    0.0232177228638899,
+    0.029846886554397822,
+    0.02702239067871859
+  ],
+  "candidate_mean_bootstrap_95": [
+    0.89184318349116,
+    0.9072454598563536
+  ],
+  "paired_bootstrap_95": [
+    0.014783574519661983,
+    0.03100310472069714
+  ],
+  "resampling": "10000 draws within fold and class, fixed OOF predictions; excludes retraining and model selection",
+  "negation_pattern": "不|没|无|未|别|勿|并非|毫无|从未|难以",
+  "contrast_pattern": "但|然而|不过|可是|虽然|尽管|却|只是|反而|美中不足|可惜|遗憾",
+  "pooled_keyword_groups": {
+    "all": {
+      "n": 6600,
+      "n_neg": 2076,
+      "tfidf": 0.8768988324784641,
+      "candidate": 0.8996413825625276,
+      "fixed": 317,
+      "broken": 215
+    },
+    "neither": {
+      "n": 626,
+      "n_neg": 116,
+      "tfidf": 0.8350461133069829,
+      "candidate": 0.8717811275695415,
+      "fixed": 24,
+      "broken": 14
+    },
+    "negation_only": {
+      "n": 2961,
+      "n_neg": 1100,
+      "tfidf": 0.8819838960873452,
+      "candidate": 0.9084042946158386,
+      "fixed": 151,
+      "broken": 87
+    },
+    "contrast_only": {
+      "n": 168,
+      "n_neg": 25,
+      "tfidf": 0.7329565524549628,
+      "candidate": 0.7907845579078456,
+      "fixed": 6,
+      "broken": 4
+    },
+    "both": {
+      "n": 2845,
+      "n_neg": 835,
+      "tfidf": 0.8756748142885444,
+      "candidate": 0.8921698306180077,
+      "fixed": 136,
+      "broken": 110
+    }
+  }
+}
+{'experiment_name': 'exp4070_lex25', 'config_path': 'results/exp4070_532e130/exp4070_lex25.json', 'lex_weight': 0.25, 'penalty': 0.06, 'class_exponent': 0.56, 'view_weights': '[0.45, 0.15, 0.4]', 'status': 'complete', 'fold1_f1': np.float64(0.8967207375423036), 'fold2_f1': np.float64(0.9099072235243133), 'fold3_f1': np.float64(0.8926613543795143), 'fold4_f1': np.float64(0.9024688882086574), 'fold5_f1': np.float64(0.8964462226406213), 'mean_macro_f1': np.float64(0.899640885259082), 'std_macro_f1': np.float64(0.006723880674346369), 'pooled_oof_macro_f1': 0.8996413825625276, 'accuracy': 0.9128787878787878, 'negative_recall': 0.873795761078998, 'positive_recall': 0.9308134394341291, 'ece15': 0.007471918091336265, 'nll': np.float64(0.21625755347735287), 'train_time': 127.73541160000241, 'inference_ms': 105.64209687493076}

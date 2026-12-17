@@ -1,0 +1,80 @@
+Sun Dec 13 19:14:33 2026 63742255104 ['guest', 'guest_flip', 'text']
+Loaded 6600 reviews
+Inner 1 temperature 1.1923549596355536 loss 0.12707775831222534
+Fold 1 {'n': 1320, 'accuracy': 0.9128787878787878, 'macro_f1': 0.8992817688722279, 'recall_neg_pos': [0.8653846153846154, 0.9347345132743363], 'ece15': 0.025449598941934482, 'confusion_neg_pos': [[360, 56], [59, 845]]}
+Inner 2 temperature 1.184097661785949 loss 0.12610432505607605
+Fold 2 {'n': 1320, 'accuracy': 0.921969696969697, 'macro_f1': 0.9099072235243133, 'recall_neg_pos': [0.8843373493975903, 0.9392265193370166], 'ece15': 0.02370875162018441, 'confusion_neg_pos': [[367, 48], [55, 850]]}
+Inner 3 temperature 1.1839361310570464 loss 0.1261146068572998
+Fold 3 {'n': 1320, 'accuracy': 0.9053030303030303, 'macro_f1': 0.8926613543795143, 'recall_neg_pos': [0.8939759036144578, 0.9104972375690608], 'ece15': 0.014265271031265929, 'confusion_neg_pos': [[371, 44], [81, 824]]}
+Inner 4 temperature 0.9703776200718546 loss 0.13188762962818146
+Fold 4 {'n': 1320, 'accuracy': 0.9166666666666666, 'macro_f1': 0.9042105152049315, 'recall_neg_pos': [0.8843373493975903, 0.9314917127071823], 'ece15': 0.016831814321850602, 'confusion_neg_pos': [[367, 48], [62, 843]]}
+Inner 5 temperature 1.1511535151341754 loss 0.1276758760213852
+Fold 5 {'n': 1320, 'accuracy': 0.9121212121212121, 'macro_f1': 0.897537198975372, 'recall_neg_pos': [0.8506024096385543, 0.9403314917127071], 'ece15': 0.00974477106848959, 'confusion_neg_pos': [[353, 62], [54, 851]]}
+exp4070_lex30 [0.89928177 0.90990722 0.89266135 0.90421052 0.8975372 ] mean 0.9007196121912717 sd 0.0065903200245779805
+{
+  "baseline": "tfidf",
+  "candidate": "exp4070_lex30",
+  "verified_oof_rows": 6600,
+  "mean_delta": 0.02387940514056184,
+  "fold_deltas": [
+    0.02390421252113384,
+    0.012573209753644399,
+    0.0232177228638899,
+    0.031588513550671826,
+    0.028113367013469226
+  ],
+  "candidate_mean_bootstrap_95": [
+    0.8929580175639176,
+    0.9083654624837704
+  ],
+  "paired_bootstrap_95": [
+    0.016036994945722714,
+    0.03200099349832231
+  ],
+  "resampling": "10000 draws within fold and class, fixed OOF predictions; excludes retraining and model selection",
+  "negation_pattern": "不|没|无|未|别|勿|并非|毫无|从未|难以",
+  "contrast_pattern": "但|然而|不过|可是|虽然|尽管|却|只是|反而|美中不足|可惜|遗憾",
+  "pooled_keyword_groups": {
+    "all": {
+      "n": 6600,
+      "n_neg": 2076,
+      "tfidf": 0.8768988324784641,
+      "candidate": 0.9007137668634775,
+      "fixed": 318,
+      "broken": 210
+    },
+    "neither": {
+      "n": 626,
+      "n_neg": 116,
+      "tfidf": 0.8350461133069829,
+      "candidate": 0.8717811275695415,
+      "fixed": 24,
+      "broken": 14
+    },
+    "negation_only": {
+      "n": 2961,
+      "n_neg": 1100,
+      "tfidf": 0.8819838960873452,
+      "candidate": 0.9091226923051261,
+      "fixed": 151,
+      "broken": 85
+    },
+    "contrast_only": {
+      "n": 168,
+      "n_neg": 25,
+      "tfidf": 0.7329565524549628,
+      "candidate": 0.7999841257242639,
+      "fixed": 6,
+      "broken": 3
+    },
+    "both": {
+      "n": 2845,
+      "n_neg": 835,
+      "tfidf": 0.8756748142885444,
+      "candidate": 0.8935363670329437,
+      "fixed": 137,
+      "broken": 108
+    }
+  }
+}
+{'experiment_name': 'exp4070_lex30', 'config_path': 'results/exp4070_532e130/exp4070_lex30.json', 'lex_weight': 0.3, 'penalty': 0.06, 'class_exponent': 0.56, 'view_weights': '[0.45, 0.15, 0.4]', 'status': 'complete', 'fold1_f1': np.float64(0.8992817688722279), 'fold2_f1': np.float64(0.9099072235243133), 'fold3_f1': np.float64(0.8926613543795143), 'fold4_f1': np.float64(0.9042105152049315), 'fold5_f1': np.float64(0.897537198975372), 'mean_macro_f1': np.float64(0.9007196121912717), 'std_macro_f1': np.float64(0.0065903200245779805), 'pooled_oof_macro_f1': 0.9007137668634775, 'accuracy': 0.9137878787878788, 'negative_recall': 0.8757225433526011, 'positive_recall': 0.9312555260831122, 'ece15': 0.008157101509464738, 'nll': np.float64(0.21574192863858974), 'train_time': 126.81385049999881, 'inference_ms': 107.37539062506585}

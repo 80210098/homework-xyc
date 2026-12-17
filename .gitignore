@@ -1,4 +1,15 @@
 .venv/
+/PK_rehearsal.zip
+/PK_rehearsal/runtime/
+/results/pk_final/processes.csv
+/results/toolbox_buttons/**/运行记录/
+/results/toolbox_trial/**/运行记录/
+/results/toolbox_buttons/**/教师数据/
+/results/toolbox_trial/**/教师数据/
+/results/toolbox_buttons/**/预测结果/
+/results/toolbox_trial/**/预测结果/
+/results/toolbox_buttons/**/日志/
+/results/toolbox_trial/**/日志/
 /PK工具箱*.zip
 /PK工具箱/runtime/
 /PK工具箱/教师数据/
@@ -14,6 +25,8 @@ vendor/
 *.tmp
 *.joblib
 *.safetensors
+!results/exp4070_round2/*/f[0-4].safetensors
+!results/cv5/exp4070_*/fold[1-5]/head.safetensors
 !results/full/head.safetensors
 results/gpu*/
 !results/gpu_weighted/

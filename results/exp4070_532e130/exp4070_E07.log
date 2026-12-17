@@ -1,0 +1,80 @@
+Sun Dec 13 19:36:02 2026 61044674560 ['guest', 'guest_flip', 'text']
+Loaded 6600 reviews
+Inner 1 temperature 1.187931727237935 loss 0.12362570315599442
+Fold 1 {'n': 1320, 'accuracy': 0.9121212121212121, 'macro_f1': 0.8982088155207624, 'recall_neg_pos': [0.8605769230769231, 0.9358407079646017], 'ece15': 0.016253969574124866, 'confusion_neg_pos': [[358, 58], [58, 846]]}
+Inner 2 temperature 1.193294125743495 loss 0.12258840352296829
+Fold 2 {'n': 1320, 'accuracy': 0.9227272727272727, 'macro_f1': 0.9107247053331777, 'recall_neg_pos': [0.8843373493975903, 0.9403314917127071], 'ece15': 0.024414971416517512, 'confusion_neg_pos': [[367, 48], [54, 851]]}
+Inner 3 temperature 1.1820815347643194 loss 0.12262105941772461
+Fold 3 {'n': 1320, 'accuracy': 0.9037878787878788, 'macro_f1': 0.8909439360495865, 'recall_neg_pos': [0.891566265060241, 0.9093922651933701], 'ece15': 0.01461905000705329, 'confusion_neg_pos': [[370, 45], [82, 823]]}
+Inner 4 temperature 0.9664664022038113 loss 0.12822167575359344
+Fold 4 {'n': 1320, 'accuracy': 0.9166666666666666, 'macro_f1': 0.9042105152049315, 'recall_neg_pos': [0.8843373493975903, 0.9314917127071823], 'ece15': 0.020043100654955154, 'confusion_neg_pos': [[367, 48], [62, 843]]}
+Inner 5 temperature 1.142642561434661 loss 0.12439339607954025
+Fold 5 {'n': 1320, 'accuracy': 0.9113636363636364, 'macro_f1': 0.8965849046370059, 'recall_neg_pos': [0.8481927710843373, 0.9403314917127071], 'ece15': 0.020708158601205985, 'confusion_neg_pos': [[352, 63], [54, 851]]}
+exp4070_E07 [0.89820882 0.91072471 0.89094394 0.90421052 0.8965849 ] mean 0.9001345753490927 sd 0.007575300367023676
+{
+  "baseline": "tfidf",
+  "candidate": "exp4070_E07",
+  "verified_oof_rows": 6600,
+  "mean_delta": 0.02329436829838285,
+  "fold_deltas": [
+    0.022831259169668328,
+    0.013390691562508827,
+    0.021500304533962122,
+    0.031588513550671826,
+    0.02716107267510315
+  ],
+  "candidate_mean_bootstrap_95": [
+    0.8926677308998096,
+    0.9077568356174059
+  ],
+  "paired_bootstrap_95": [
+    0.015368082887704224,
+    0.031257802041432504
+  ],
+  "resampling": "10000 draws within fold and class, fixed OOF predictions; excludes retraining and model selection",
+  "negation_pattern": "不|没|无|未|别|勿|并非|毫无|从未|难以",
+  "contrast_pattern": "但|然而|不过|可是|虽然|尽管|却|只是|反而|美中不足|可惜|遗憾",
+  "pooled_keyword_groups": {
+    "all": {
+      "n": 6600,
+      "n_neg": 2076,
+      "tfidf": 0.8768988324784641,
+      "candidate": 0.9001269841269841,
+      "fixed": 309,
+      "broken": 204
+    },
+    "neither": {
+      "n": 626,
+      "n_neg": 116,
+      "tfidf": 0.8350461133069829,
+      "candidate": 0.8695108393551974,
+      "fixed": 23,
+      "broken": 14
+    },
+    "negation_only": {
+      "n": 2961,
+      "n_neg": 1100,
+      "tfidf": 0.8819838960873452,
+      "candidate": 0.9076208094725402,
+      "fixed": 145,
+      "broken": 83
+    },
+    "contrast_only": {
+      "n": 168,
+      "n_neg": 25,
+      "tfidf": 0.7329565524549628,
+      "candidate": 0.7999841257242639,
+      "fixed": 6,
+      "broken": 3
+    },
+    "both": {
+      "n": 2845,
+      "n_neg": 835,
+      "tfidf": 0.8756748142885444,
+      "candidate": 0.8943034055727554,
+      "fixed": 135,
+      "broken": 104
+    }
+  }
+}
+{'experiment_name': 'exp4070_E07', 'config_path': 'results/exp4070_532e130/exp4070_E07.json', 'lex_weight': 0.35, 'penalty': 0.06, 'class_exponent': 0.56, 'view_weights': '[0.3333333333333333, 0.3333333333333333, 0.3333333333333333]', 'status': 'complete', 'fold1_f1': np.float64(0.8982088155207624), 'fold2_f1': np.float64(0.9107247053331777), 'fold3_f1': np.float64(0.8909439360495865), 'fold4_f1': np.float64(0.9042105152049315), 'fold5_f1': np.float64(0.8965849046370059), 'mean_macro_f1': np.float64(0.9001345753490927), 'std_macro_f1': np.float64(0.007575300367023676), 'pooled_oof_macro_f1': 0.9001269841269841, 'accuracy': 0.9133333333333333, 'negative_recall': 0.873795761078998, 'positive_recall': 0.9314765694076039, 'ece15': 0.006799449691311963, 'nll': np.float64(0.21566720257363695), 'train_time': 126.89367929999935, 'inference_ms': 102.36128750000262}

@@ -1,0 +1,55 @@
+{
+  "env": {
+    "git": "532e130f56e17fe871779e8050766eced79939bd",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "laya": "0.4.12",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "transformers": "4.57.3"
+    },
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "cuda": "12.8",
+    "protocol": {
+      "seed": 42,
+      "splits": 5,
+      "split_sha256": {
+        "train": "b235f5062ae08e1d82e90efe8eae6069e1bc336f901fad7aeab9c37096edca19",
+        "valid": "71aaf0cce685c2eb026f4b1f4a41a81be0dddd358bc2884ca7ff133e2052dbd8"
+      },
+      "n": 6600,
+      "order": [
+        "train",
+        "valid"
+      ],
+      "fold_sha256": "1217598a81e5f61353074916128d19c02c08bc30b9da870c42f800a65caefe0a"
+    },
+    "model": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "encoder": "eb8d1ed738acc3b7104d0ac54db838e392395634a4afdfb1016d1c863f5d64ed",
+    "tfidf": [
+      0.875377556351094,
+      0.8973340137706689,
+      0.8694436315156244,
+      0.8726220016542596,
+      0.8694238319619028
+    ],
+    "source": {
+      "cv_features.py": "15e375135dd3bed0ea6efe570af41e1d88dce05495898332289b58c808602fdf",
+      "cv_hotel.py": "5c11a156cfee96f93048e521c6f15c160cf49e4a456754214ea62d98aada5baf",
+      "decision.py": "ee5532c5088c7fc72b1071e1932b9e70890b24dd4b53f27b25200149883fd5b1",
+      "cv_reference.py": "e06769cf8131f1ade6e831d459a455d40c47c259da5742409472c4030070b7f3",
+      "reference_pool.py": "94d0ae0c1aaca6f5a90522bb6cd0a3034f8c80202b0e78893eececf5379ed9e6",
+      "reference_head.py": "266c5c2f0a7ede24a4d83c9ac3a0ae9f6abeb05dbcaffca1ea6d5231ccc272c8",
+      "cv_compare.py": "e1a449d0678ca1f65448a8e57899ec3f3e1b0c4086519b7469bb4b3851d73252",
+      "cv_marker.json": "31e1e8eba517faa46a2a4425ff3c07171b5690e8097e82dc82b9ae14f3800d0c",
+      "hotel.py": "a6bfe43baee0e5876241b9c813cf7860ea51420bf8ff5e6c3d51318da4a19001",
+      "depth_head.py": "b4e339c2f0ba1628bb4de9312b298a6c2ad6a2d3aaca09c88a073455c4f05056"
+    }
+  },
+  "cache": {
+    "guest": "be0b521a441cc42718aa032fe9d33e714f10c62909b214cb2ebe518c63a115be",
+    "guest_flip": "af8887b09d4596019ce6d5898e1508e952cf7e200f7612f590f6a01ee48ed1b5",
+    "text": "75025b06a3bdf11c96a914a6aae3e10a19ca323efce6fc84f5120bed217ab76c"
+  }
+}

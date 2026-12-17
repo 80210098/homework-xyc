@@ -1,0 +1,147 @@
+WORK ..\results\toolbox_trial\20261213_223843_022138
+外网解析已拦截
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223844_076039_data.log 首次加载请耐心等待
+
+ test test.xlsx 12 条
+首条文本预览 下次来这里出差我会再住这家酒店。
+请核对 {'test': 'test.xlsx'}
+检查通过。下一步 04 预测，需教师允许预置模型
+执行成功
+本次耗时 0.04 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223844_118164_predict.log 首次加载请耐心等待
+操作失败 未授权预置模型，已停止 
+请关闭占用文件的 Excel 或演示窗口，核对文件后重试。详情见 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223844_118164_predict.log
+本次耗时 0.03 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223844_148969_predict.log 首次加载请耐心等待
+使用模型 results\full
+正在核对基础快照 1720e3e 和预置头…
+3.13.17 2.9.1+cu128 0.4.12 NVIDIA GeForce RTX 4070 Laptop GPU
+逐批预测 12/12，本阶段约剩 0 分 0 秒
+通过：行数、列顺序和全部导出值一致，共 12 条
+已导出，请运行 05 核验 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\预测结果\native_20261213_223844_151786.csv
+执行成功
+本次耗时 20.31 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223904_459791_verify.log 首次加载请耐心等待
+通过：行数、列顺序和全部导出值一致，共 12 条
+验收通过 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\预测结果\native_20261213_223844_151786.csv full eb0b443b84745ff7f001f317cc839e6212a4063688e1944c317f56e734a8b1d7
+执行成功
+本次耗时 0.03 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223904_500749_verify.log 首次加载请耐心等待
+操作失败 教师目录已变化，请重新运行 02 
+请关闭占用文件的 Excel 或演示窗口，核对文件后重试。详情见 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223904_500749_verify.log
+本次耗时 0.03 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223904_527098_data.log 首次加载请耐心等待
+
+ test test.xlsx 12 条
+首条文本预览 下次来这里出差我会再住这家酒店。
+
+ train train.csv 100 条
+首条文本预览 入住当晚,因火车到达得较晚。到酒店前门一看，感觉就象烂尾楼，黑灯瞎火的，还以为出租车拉错地方了。后面到总台一问说是大堂搞
+标签映射 {'0': '0', '1': '1'}
+
+ valid valid.json 40 条
+首条文本预览 酒店位置很好，中山陵里面，梅花山旁边，走过去很近。但是房价和价格不成正比，大堂很豪华但是冷清；528的房间很干净，服务也
+标签映射 {'0': '0', '1': '1'}
+请核对 {'test': 'test.xlsx', 'train': 'train.csv', 'valid': 'valid.json'}
+检查通过。下一步 03 重新训练
+执行成功
+本次耗时 0.01 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223904_541959_train.log 首次加载请耐心等待
+操作失败 未确认 E02 许可，请选原生头 
+请关闭占用文件的 Excel 或演示窗口，核对文件后重试。详情见 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223904_541959_train.log
+本次耗时 0.02 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223904_566344_train.log 首次加载请耐心等待
+正在核对基础快照 1720e3e 和预置头…
+3.13.17 2.9.1+cu128 0.4.12 NVIDIA GeForce RTX 4070 Laptop GPU
+原生头训练 1/100，本阶段约剩 0 分 5 秒
+原生头训练 50/100，本阶段约剩 0 分 2 秒
+epoch 1/2 mean loss 0.7981
+逐批预测 32/40，本阶段约剩 0 分 0 秒
+逐批预测 40/40，本阶段约剩 0 分 0 秒
+第 1/2 轮，验证宏 F1 69.925%
+原生头训练 100/100，本阶段约剩 0 分 0 秒
+epoch 2/2 mean loss 0.7646
+逐批预测 32/40，本阶段约剩 0 分 0 秒
+逐批预测 40/40，本阶段约剩 0 分 0 秒
+第 2/2 轮，验证宏 F1 69.925%
+逐批预测 32/40，本阶段约剩 0 分 0 秒
+逐批预测 40/40，本阶段约剩 0 分 0 秒
+重载成功，验证宏 F1 69.925%，温度 2.16886，冻结检查通过
+当前模型 native_20261213_223904_569532 下一步 04
+执行成功
+本次耗时 17.26 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223921_823984_train.log 首次加载请耐心等待
+正在核对基础快照 1720e3e 和预置头…
+3.13.17 2.9.1+cu128 0.4.12 NVIDIA GeForce RTX 4070 Laptop GPU
+相同数据已训练，复用已校验模型
+当前模型 native_20261213_223904_569532 下一步 04
+执行成功
+本次耗时 0.77 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223922_597082_predict.log 首次加载请耐心等待
+使用模型 results\native_20261213_223904_569532
+正在核对基础快照 1720e3e 和预置头…
+3.13.17 2.9.1+cu128 0.4.12 NVIDIA GeForce RTX 4070 Laptop GPU
+逐批预测 12/12，本阶段约剩 0 分 0 秒
+通过：行数、列顺序和全部导出值一致，共 12 条
+已导出，请运行 05 核验 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\预测结果\native_20261213_223922_610238.xlsx
+执行成功
+本次耗时 4.66 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223927_257067_verify.log 首次加载请耐心等待
+通过：行数、列顺序和全部导出值一致，共 12 条
+验收通过 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\预测结果\native_20261213_223922_610238.xlsx native_20261213_223904_569532 4ff505f36dcb770db5a2f80bbeafc8f44da91a8a69674d145fdba7b03bf42529
+执行成功
+本次耗时 0.03 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223927_285730_verify.log 首次加载请耐心等待
+操作失败 表头或顺序不匹配 
+请关闭占用文件的 Excel 或演示窗口，核对文件后重试。详情见 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223927_285730_verify.log
+本次耗时 0.02 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223927_303130_backup.log 首次加载请耐心等待
+使用模型 results\native_20261213_223904_569532
+正在核对基础快照 1720e3e 和预置头…
+3.13.17 2.9.1+cu128 0.4.12 NVIDIA GeForce RTX 4070 Laptop GPU
+逐批预测 12/12，本阶段约剩 0 分 0 秒
+通过：行数、列顺序和全部导出值一致，共 12 条
+已导出，请运行 05 核验 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\预测结果\native_20261213_223927_306715.jsonl
+执行成功
+本次耗时 4.67 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223931_978586_verify.log 首次加载请耐心等待
+通过：行数、列顺序和全部导出值一致，共 12 条
+验收通过 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\预测结果\native_20261213_223927_306715.jsonl native_20261213_223904_569532 bba4d341680f5aa102c5c4ad83fedb317baf3f57c4d2324a28ce5cd1faad7ee3
+执行成功
+本次耗时 0.02 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223932_003802_train.log 首次加载请耐心等待
+正在核对基础快照 1720e3e 和预置头…
+3.13.17 2.9.1+cu128 0.4.12 NVIDIA GeForce RTX 4070 Laptop GPU
+提取本次训练集表示 32/100，本阶段约剩 0 分 2 秒
+提取本次训练集表示 100/100，本阶段约剩 0 分 0 秒
+正在拟合评分层并保存本次训练参考库…
+逐批预测 32/40，本阶段约剩 0 分 0 秒
+逐批预测 40/40，本阶段约剩 0 分 0 秒
+重载成功，验证宏 F1 84.375%，温度 1.14082，冻结检查通过
+当前模型 e02_20261213_223932_007041 下一步 04
+执行成功
+本次耗时 16.92 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223948_922891_predict.log 首次加载请耐心等待
+使用模型 results\e02_20261213_223932_007041
+正在核对基础快照 1720e3e 和预置头…
+3.13.17 2.9.1+cu128 0.4.12 NVIDIA GeForce RTX 4070 Laptop GPU
+逐批预测 12/12，本阶段约剩 0 分 0 秒
+通过：行数、列顺序和全部导出值一致，共 12 条
+已导出，请运行 05 核验 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\预测结果\e02_20261213_223948_940279.json
+执行成功
+本次耗时 6.29 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223955_213988_verify.log 首次加载请耐心等待
+通过：行数、列顺序和全部导出值一致，共 12 条
+验收通过 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\预测结果\e02_20261213_223948_940279.json e02_20261213_223932_007041 bcd8c2daff722d16cf333de40e04057f3f59bdfd025b6c054a85471e0873ceca
+执行成功
+本次耗时 0.03 秒
+离线模式，日志 D:\GitHub\homework-xyc\results\toolbox_trial\20261213_223843_022138\日志\20261213_223955_290328_web.log 首次加载请耐心等待
+使用模型 results\e02_20261213_223932_007041
+正在核对基础快照 1720e3e 和预置头…
+3.13.17 2.9.1+cu128 0.4.12 NVIDIA GeForce RTX 4070 Laptop GPU
+Loading e02_20261213_223932_007041
+http://127.0.0.1:60314   Ctrl+C to stop
+网页实测 200 b'{"id": 0, "label": 1, "confidence": 0.5616979496561832, "ms": 65.69}'
+执行成功
+本次耗时 5.13 秒
+PASS

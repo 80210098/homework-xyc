@@ -1,5 +1,7 @@
 # 酒店评论情感判断：离线 PK 预演
 
+[Windows RTX 4070 实验与 PK 推理归档](WINDOWS_4070.md) 收录两轮五折实验、E02_p0.03 温度校准权重和提交格式推理入口。该配置在公开开发集上的五折平均 Macro-F1 为 90.161%。
+
 **[gpu_cv_marker_refit](results/gpu_cv_marker_refit/) 在 1,165 条公开测试评论上的宏 F1 为 91.477%，准确率为 92.532%。** 使用相同 6,600 条开发评论重训的 TF-IDF 加逻辑回归基线为 88.601%，宏 F1 相差 2.875 个百分点。开发集分层五折平均宏 F1 分别为 90.081% 和 87.684%。公开测试集在项目历史中已有多次复测，正式 PK 仍需教师独立数据。[测试对照](results/gpu_cv_marker_refit/test_comparison.json) · [五折结果](results/cv5/marker/summary.json) · [复现与迁移](HANDOFF.md)
 
 完整模型的参考库由 Git LFS 管理。克隆后在仓库根目录运行 `git lfs pull`，按 [交接文档](HANDOFF.md) 安装依赖并用 `python download_model.py` 恢复指定基础快照。运行 `python verify_reference.py --run gpu_cv_marker_refit --device cuda` 可核验文件摘要与诊断预测。输入 CSV 只需 `review`，可带 `id`。此方案使用冻结 Laya 表示和字符特征构建训练参考库，正式 PK 前需确认教师对该输入方式的要求。

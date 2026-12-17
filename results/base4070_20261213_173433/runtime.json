@@ -1,0 +1,50 @@
+{
+  "cases": {
+    "original": [
+      [
+        "original"
+      ],
+      0
+    ],
+    "guest": [
+      [
+        "guest"
+      ],
+      0
+    ],
+    "dual": [
+      [
+        "guest",
+        "guest_flip"
+      ],
+      0
+    ],
+    "opening": [
+      [
+        "guest",
+        "guest_flip"
+      ],
+      0.4
+    ]
+  },
+  "seed": 42,
+  "limit": 512,
+  "python": "3.13.17",
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "laya": "0.4.12",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "transformers": "4.57.3"
+  },
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "cuda": "12.8",
+  "weights": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "git": "1fe32656235a4b25c4c8d028f9f384d9879a3fe8",
+  "sha256": {
+    "base_valid.py": "c09655388ec49feef28b364b3db5cce155ff0b63550613c18538fd87d8d1aaed",
+    "decision.py": "52cf881542c21ea2984cdccf33d32d36894bc25af6958c76508afb9089d267dd",
+    "hotel.py": "a6bfe43baee0e5876241b9c813cf7860ea51420bf8ff5e6c3d51318da4a19001",
+    "valid.csv": "71aaf0cce685c2eb026f4b1f4a41a81be0dddd358bc2884ca7ff133e2052dbd8"
+  }
+}

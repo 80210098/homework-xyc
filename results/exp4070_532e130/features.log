@@ -1,0 +1,21 @@
+guest 0 6600
+guest 1200 6600
+guest 2400 6600
+guest 3600 6600
+guest 4800 6600
+guest 6000 6600
+guest complete
+guest_flip 0 6600
+guest_flip 1200 6600
+guest_flip 2400 6600
+guest_flip 3600 6600
+guest_flip 4800 6600
+guest_flip 6000 6600
+guest_flip complete
+text 0 6600
+text 1200 6600
+text 2400 6600
+text 3600 6600
+text 4800 6600
+text 6000 6600
+text complete

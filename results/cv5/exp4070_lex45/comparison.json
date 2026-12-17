@@ -1,0 +1,66 @@
+{
+  "baseline": "tfidf",
+  "candidate": "exp4070_lex45",
+  "verified_oof_rows": 6600,
+  "mean_delta": 0.022340953520826566,
+  "fold_deltas": [
+    0.01945740624361425,
+    0.013618367181712054,
+    0.021628422462318442,
+    0.03227958523606589,
+    0.024720986480422202
+  ],
+  "candidate_mean_bootstrap_95": [
+    0.8914232326269924,
+    0.9069849461303711
+  ],
+  "paired_bootstrap_95": [
+    0.014267146991359768,
+    0.030381454806463887
+  ],
+  "resampling": "10000 draws within fold and class, fixed OOF predictions; excludes retraining and model selection",
+  "negation_pattern": "不|没|无|未|别|勿|并非|毫无|从未|难以",
+  "contrast_pattern": "但|然而|不过|可是|虽然|尽管|却|只是|反而|美中不足|可惜|遗憾",
+  "pooled_keyword_groups": {
+    "all": {
+      "n": 6600,
+      "n_neg": 2076,
+      "tfidf": 0.8768988324784641,
+      "candidate": 0.8991816130603629,
+      "fixed": 306,
+      "broken": 207
+    },
+    "neither": {
+      "n": 626,
+      "n_neg": 116,
+      "tfidf": 0.8350461133069829,
+      "candidate": 0.8640737909949971,
+      "fixed": 23,
+      "broken": 16
+    },
+    "negation_only": {
+      "n": 2961,
+      "n_neg": 1100,
+      "tfidf": 0.8819838960873452,
+      "candidate": 0.9073104052756793,
+      "fixed": 146,
+      "broken": 85
+    },
+    "contrast_only": {
+      "n": 168,
+      "n_neg": 25,
+      "tfidf": 0.7329565524549628,
+      "candidate": 0.8095238095238095,
+      "fixed": 6,
+      "broken": 2
+    },
+    "both": {
+      "n": 2845,
+      "n_neg": 835,
+      "tfidf": 0.8756748142885444,
+      "candidate": 0.8928421776202111,
+      "fixed": 131,
+      "broken": 104
+    }
+  }
+}

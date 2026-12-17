@@ -1,0 +1,80 @@
+Sun Dec 13 19:31:23 2026 61644001280 ['guest', 'guest_flip']
+Loaded 6600 reviews
+Inner 1 temperature 1.115590932508538 loss 0.13246268033981323
+Fold 1 {'n': 1320, 'accuracy': 0.9075757575757576, 'macro_f1': 0.892664043254311, 'recall_neg_pos': [0.8485576923076923, 0.9347345132743363], 'ece15': 0.01595507112313078, 'confusion_neg_pos': [[353, 63], [59, 845]]}
+Inner 2 temperature 1.0880058860078177 loss 0.13165736198425293
+Fold 2 {'n': 1320, 'accuracy': 0.9196969696969697, 'macro_f1': 0.9074603174603175, 'recall_neg_pos': [0.8843373493975903, 0.9359116022099447], 'ece15': 0.017176240891715454, 'confusion_neg_pos': [[367, 48], [58, 847]]}
+Inner 3 temperature 1.142854324885287 loss 0.13076965510845184
+Fold 3 {'n': 1320, 'accuracy': 0.9037878787878788, 'macro_f1': 0.890290183903337, 'recall_neg_pos': [0.8795180722891566, 0.9149171270718232], 'ece15': 0.01895065508938375, 'confusion_neg_pos': [[365, 50], [77, 828]]}
+Inner 4 temperature 0.9052867989411362 loss 0.13706280291080475
+Fold 4 {'n': 1320, 'accuracy': 0.9143939393939394, 'macro_f1': 0.9015361704065891, 'recall_neg_pos': [0.8795180722891566, 0.9303867403314917], 'ece15': 0.023253199367707117, 'confusion_neg_pos': [[365, 50], [63, 842]]}
+Inner 5 temperature 1.1361393219007698 loss 0.13197605311870575
+Fold 5 {'n': 1320, 'accuracy': 0.9015151515151515, 'macro_f1': 0.8845504869601255, 'recall_neg_pos': [0.8240963855421687, 0.9370165745856354], 'ece15': 0.021470587634815252, 'confusion_neg_pos': [[342, 73], [57, 848]]}
+exp4070_E05 [0.89266404 0.90746032 0.89029018 0.90153617 0.88455049] mean 0.8953002403969361 sd 0.00914277990641694
+{
+  "baseline": "tfidf",
+  "candidate": "exp4070_E05",
+  "verified_oof_rows": 6600,
+  "mean_delta": 0.01846003334622608,
+  "fold_deltas": [
+    0.01728648690321699,
+    0.01012630368964862,
+    0.020846552387712602,
+    0.02891416875232944,
+    0.015126654998222744
+  ],
+  "candidate_mean_bootstrap_95": [
+    0.8874562053145066,
+    0.9031204897224956
+  ],
+  "paired_bootstrap_95": [
+    0.010820612911959852,
+    0.026278369263712176
+  ],
+  "resampling": "10000 draws within fold and class, fixed OOF predictions; excludes retraining and model selection",
+  "negation_pattern": "不|没|无|未|别|勿|并非|毫无|从未|难以",
+  "contrast_pattern": "但|然而|不过|可是|虽然|尽管|却|只是|反而|美中不足|可惜|遗憾",
+  "pooled_keyword_groups": {
+    "all": {
+      "n": 6600,
+      "n_neg": 2076,
+      "tfidf": 0.8768988324784641,
+      "candidate": 0.8953471981590779,
+      "fixed": 282,
+      "broken": 203
+    },
+    "neither": {
+      "n": 626,
+      "n_neg": 116,
+      "tfidf": 0.8350461133069829,
+      "candidate": 0.853199694274597,
+      "fixed": 19,
+      "broken": 16
+    },
+    "negation_only": {
+      "n": 2961,
+      "n_neg": 1100,
+      "tfidf": 0.8819838960873452,
+      "candidate": 0.9059139991124893,
+      "fixed": 133,
+      "broken": 75
+    },
+    "contrast_only": {
+      "n": 168,
+      "n_neg": 25,
+      "tfidf": 0.7329565524549628,
+      "candidate": 0.7329565524549628,
+      "fixed": 5,
+      "broken": 5
+    },
+    "both": {
+      "n": 2845,
+      "n_neg": 835,
+      "tfidf": 0.8756748142885444,
+      "candidate": 0.8889631172125615,
+      "fixed": 125,
+      "broken": 107
+    }
+  }
+}
+{'experiment_name': 'exp4070_E05', 'config_path': 'results/exp4070_532e130/exp4070_E05.json', 'lex_weight': 0.35, 'penalty': 0.06, 'class_exponent': 0.56, 'view_weights': '[1, 0, 0]', 'status': 'complete', 'fold1_f1': np.float64(0.892664043254311), 'fold2_f1': np.float64(0.9074603174603175), 'fold3_f1': np.float64(0.890290183903337), 'fold4_f1': np.float64(0.9015361704065891), 'fold5_f1': np.float64(0.8845504869601255), 'mean_macro_f1': np.float64(0.8953002403969361), 'std_macro_f1': np.float64(0.00914277990641694), 'pooled_oof_macro_f1': 0.8953471981590779, 'accuracy': 0.9093939393939394, 'negative_recall': 0.8631984585741811, 'positive_recall': 0.9305923961096375, 'ece15': 0.0049732307837471075, 'nll': np.float64(0.22186233460280316), 'train_time': 124.46635470000183, 'inference_ms': 78.86325937499805}
