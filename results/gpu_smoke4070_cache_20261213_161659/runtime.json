@@ -1,0 +1,10 @@
+{
+  "python": "3.13.17",
+  "torch": "2.9.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "cuda": "12.8",
+  "data_sha256": {
+    "train": "b235f5062ae08e1d82e90efe8eae6069e1bc336f901fad7aeab9c37096edca19",
+    "valid": "71aaf0cce685c2eb026f4b1f4a41a81be0dddd358bc2884ca7ff133e2052dbd8"
+  }
+}

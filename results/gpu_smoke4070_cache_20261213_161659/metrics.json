@@ -1,0 +1,62 @@
+{
+  "n_train": 16,
+  "n_valid": 16,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4060208797454834,
+      "valid_macro_f1": 0.8056680161943319,
+      "valid_nll": 0.5048362704449532
+    }
+  ],
+  "temperature": 1.6152021363388451,
+  "prompts": [
+    "guest"
+  ],
+  "features": "last",
+  "pool_markers": false,
+  "valid": {
+    "n": 16,
+    "accuracy": 0.8125,
+    "macro_f1": 0.8056680161943319,
+    "recall_neg_pos": [
+      1.0,
+      0.625
+    ],
+    "ece15": 0.266378674660628,
+    "confusion_neg_pos": [
+      [
+        8,
+        0
+      ],
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  "uncalibrated": {
+    "n": 16,
+    "accuracy": 0.8125,
+    "macro_f1": 0.8056680161943319,
+    "recall_neg_pos": [
+      1.0,
+      0.625
+    ],
+    "ece15": 0.24441164267715937,
+    "confusion_neg_pos": [
+      [
+        8,
+        0
+      ],
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  "best_epoch": 1,
+  "cached_vs_reloaded_max_abs_delta": 7.62939453125e-06,
+  "encoder_sha256": "eb8d1ed738acc3b7104d0ac54db838e392395634a4afdfb1016d1c863f5d64ed",
+  "head_changed": true
+}

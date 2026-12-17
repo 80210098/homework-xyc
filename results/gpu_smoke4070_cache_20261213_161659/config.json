@@ -1,0 +1,33 @@
+{
+  "run": "gpu_smoke4070_cache_20261213_161659",
+  "epochs": 1,
+  "stop_after": null,
+  "head_lr": 0.0001,
+  "grad_accum": 4,
+  "seed": 42,
+  "prompt": "guest",
+  "features": "last",
+  "pool_markers": false,
+  "second_prompt": null,
+  "init_run": null,
+  "label_smoothing": 0.0,
+  "agreement_weights": null,
+  "balance_loss": false,
+  "ema_decay": 0.0,
+  "device": "cuda",
+  "train_limit": 16,
+  "valid_limit": 16,
+  "train_metrics": false,
+  "micro_batch": 2,
+  "max_tokens": 512,
+  "freeze_encoder": true,
+  "loss": "cross_entropy",
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "min_lr": 1e-06,
+  "class_weights": [
+    1.0,
+    1.0
+  ],
+  "snapshot": "1720e3e3357cfe1e281542e223f8273b0890ca34"
+}

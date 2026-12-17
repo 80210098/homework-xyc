@@ -1,0 +1,39 @@
+{
+  "n_train": 16,
+  "n_valid": 16,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 0.6805403083562851,
+      "valid_macro_f1": 0.6761133603238867,
+      "train_macro_f1": 0.7333333333333334,
+      "train_eval_nll": 0.6869908968879488,
+      "valid_nll": 0.5712869863551358
+    }
+  ],
+  "temperature": 1.5473481976626693,
+  "valid": {
+    "n": 16,
+    "accuracy": 0.6875,
+    "macro_f1": 0.6761133603238867,
+    "recall_neg_pos": [
+      0.875,
+      0.5
+    ],
+    "ece15": 0.11301720984312646,
+    "confusion_neg_pos": [
+      [
+        7,
+        1
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  "encoder_sha256": "eb8d1ed738acc3b7104d0ac54db838e392395634a4afdfb1016d1c863f5d64ed",
+  "head_changed": true,
+  "reload_max_abs_delta": 0.0,
+  "snapshot": "1720e3e3357cfe1e281542e223f8273b0890ca34"
+}
